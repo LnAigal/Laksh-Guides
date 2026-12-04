@@ -203,7 +203,7 @@ h1{ color: #f97316; }</code><button type="button" class="copy-tip" aria-label="C
       <h3>Comments and entities</h3>
       <pre><code>&lt;!-- This is an HTML comment --&gt;
 
-&lt;p&gt;5 &lt; 10 &amp;&amp; 10 &gt; 5&lt;/p&gt;      <span class="cm">&lt;!-- escape &lt; and &gt; --&gt;</span>
+&amp;lt;p&amp;gt;5 &amp;lt; 10 &amp;amp;&amp;amp; 10 &amp;gt; 5&amp;lt;/p&amp;gt;      <span class="cm">&lt;!-- escape &lt;, &gt; and &amp; in content --&gt;</span>
 &lt;p&gt;Tom &amp;amp; Jerry          &lt;!-- escape the ampersand itself --&gt;
 &lt;p&gt;&amp;copy; 2026 &amp;mdash; Laksh Guides&lt;/p&gt;</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
 
@@ -504,11 +504,11 @@ li:not(.active)         <span class="cm">/* except */</span>
 input:checked           <span class="cm">/* checkbox/radio checked */</span>
 input:required
 input:invalid
-p::placeholder
 div:has(h2)             <span class="cm">/* div containing an h2 */</span>
-::selection            <span class="cm">/* highlighted text */</span>
 
 <span class="cm">/* Pseudo-elements */</span>
+input::placeholder      <span class="cm">/* placeholder text in a form field */</span>
+::selection            <span class="cm">/* highlighted text */</span>
 p::before  { content: "→ "; }
 p::after   { content: ""; }
 li::marker { color: #e34f26; }
@@ -553,7 +553,7 @@ li::marker { color: #e34f26; }
         <div class="cheat-item"><div class="cheat-cmd">.intro</div><div class="cheat-desc">(0,1,0)</div></div>
         <div class="cheat-item"><div class="cheat-cmd">nav ul li a</div><div class="cheat-desc">(0,0,4)</div></div>
         <div class="cheat-item"><div class="cheat-cmd">.card .title</div><div class="cheat-desc">(0,2,0)</div></div>
-        <div class="cheat-item"><div class="cheat-cmd">a:hover</div><div class="cheat-desc">(0,2,0)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">a:hover</div><div class="cheat-desc">(0,1,1)</div></div>
         <div class="cheat-item"><div class="cheat-cmd">#header</div><div class="cheat-desc">(1,0,0) — always wins</div></div>
         <div class="cheat-item"><div class="cheat-cmd">#header .nav-item</div><div class="cheat-desc">(1,1,0)</div></div>
         <div class="cheat-item"><div class="cheat-cmd">style="color:red"</div><div class="cheat-desc">(1,0,0,0) — inline wins</div></div>
@@ -844,7 +844,7 @@ footer { grid-area: footer; }</code><button type="button" class="copy-tip" aria-
         <div class="cheat-item"><div class="cheat-cmd">static</div><div class="cheat-desc">Default. top/right/bottom/left are ignored</div></div>
         <div class="cheat-item"><div class="cheat-cmd">relative</div><div class="cheat-desc">Offset from its normal spot; still takes space in flow</div></div>
         <div class="cheat-item"><div class="cheat-cmd">absolute</div><div class="cheat-desc">Removed from flow, positioned vs nearest positioned ancestor</div></div>
-        <div class="cheat-item"><div class="cheat-cmd">fixed</div><div class="cheat-desc">Locked to the viewport; scrolls with the page</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">fixed</div><div class="cheat-desc">Locked to the viewport; stays put as the page scrolls</div></div>
         <div class="cheat-item"><div class="cheat-cmd">sticky</div><div class="cheat-desc">Scrolls until a threshold, then sticks</div></div>
       </div>
 
@@ -952,7 +952,7 @@ footer { grid-area: footer; }</code><button type="button" class="copy-tip" aria-
   }
 }</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
 
-      <div class="warn"><strong>⚠ Touch targets:</strong> WCAG requires interactive elements to be at least <strong>44 × 44px</strong>. Nav links are commonly 16px tall on desktop and unusable on a phone. Add padding and <code class="inline-code">min-height: 44px</code> in touch contexts.</div>
+      <div class="warn"><strong>⚠ Touch targets:</strong> WCAG 2.2 AA (SC 2.5.8) requires interactive targets to be at least <strong>24 × 24 CSS px</strong>, or spaced so a 24px circle doesn't overlap another. <strong>44 × 44px</strong> is the stricter WCAG AAA size (SC 2.5.5) and Apple's HIG recommendation — a good goal for primary controls. Nav links are commonly 16px tall on desktop and unusable on a phone, so add padding and <code class="inline-code">min-height: 44px</code> in touch contexts.</div>
 
       <div class="tip"><strong>💡 Tip:</strong> Test in DevTools → Device Toolbar at 320px, 375px, 768px, 1024px and 1440px. If it survives all five with no horizontal scrollbar, your layout is solid.</div>
     </section>
@@ -1082,7 +1082,7 @@ body{
   box-shadow: var(--shadow);
 }</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
 
-      <h3>JavaScript-free dark mode toggle</h3>
+      <h3>Flash-free dark mode (small inline script)</h3>
       <pre><code>&lt;!-- inline in &lt;head&gt; — prevents white flash on load --&gt;
 &lt;script&gt;
   const theme = localStorage.getItem('theme')
@@ -1213,7 +1213,7 @@ ul[class]{ list-style: none; }
       <h3>Resources worth bookmarking</h3>
       <ul>
         <li><a href="https://developer.mozilla.org">MDN Web Docs</a> — the reference, not a tutorial site. Start here.</li>
-        <li><a href="https://css-tricks.com/snippets/">CSS-Tricks</a> — Flexbox and Grid guides by A Complete Beginner</li>
+        <li><a href="https://css-tricks.com/snippets/">CSS-Tricks</a> — see the “A Complete Guide to Flexbox” and “A Complete Guide to Grid” articles</li>
         <li><a href="https://web.dev/learn">web.dev Learn</a> — structured, modern courses from the Chrome team</li>
         <li><a href="https://flexboxfroggy.com">Flexbox Froggy</a> / <a href="https://gridbyexample.com">Grid by Example</a> — learn by playing</li>
         <li><a href="https://caniuse.com">Can I Use</a> — check browser support before using a feature</li>
