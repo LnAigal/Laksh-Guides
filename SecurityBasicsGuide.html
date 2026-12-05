@@ -335,8 +335,13 @@ server {
   return 301 https://$host$request_uri;
 }
 
-<span class="cm"># HSTS: one year, include subdomains, allow preload</span>
-add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+server {
+  listen 443 ssl http2;
+  server_name example.com;
+
+  <span class="cm"># HSTS: one year, include subdomains, allow preload</span>
+  add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
+}</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
 
       <h3>Cookie flags that matter</h3>
       <div class="cheat-grid">
@@ -359,19 +364,19 @@ add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; prelo
     <section id="owasp" class="card sect-offset">
       <h2><span class="section-num">06</span> OWASP Top 10 in Practice <span class="level level-intermediate">Intermediate</span></h2>
 
-      <p>The OWASP Top 10 is a consensus list of the most critical web application risks. Learn the categories, then learn the fix for each one.</p>
+      <p>The OWASP Top 10 (2025) is a consensus list of the most critical web application risks. Learn the categories, then learn the fix for each one.</p>
 
       <div class="cheat-grid">
-        <div class="cheat-item"><div class="cheat-cmd">A01</div><div class="cheat-desc">Broken access control</div></div>
-        <div class="cheat-item"><div class="cheat-cmd">A02</div><div class="cheat-desc">Cryptographic failures</div></div>
-        <div class="cheat-item"><div class="cheat-cmd">A03</div><div class="cheat-desc">Injection (SQL, command, XSS)</div></div>
-        <div class="cheat-item"><div class="cheat-cmd">A04</div><div class="cheat-desc">Insecure design</div></div>
-        <div class="cheat-item"><div class="cheat-cmd">A05</div><div class="cheat-desc">Security misconfiguration</div></div>
-        <div class="cheat-item"><div class="cheat-cmd">A06</div><div class="cheat-desc">Vulnerable components</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">A01</div><div class="cheat-desc">Broken access control (includes SSRF)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">A02</div><div class="cheat-desc">Security misconfiguration</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">A03</div><div class="cheat-desc">Software supply chain failures</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">A04</div><div class="cheat-desc">Cryptographic failures</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">A05</div><div class="cheat-desc">Injection (SQL, command, XSS)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">A06</div><div class="cheat-desc">Insecure design</div></div>
         <div class="cheat-item"><div class="cheat-cmd">A07</div><div class="cheat-desc">Authentication failures</div></div>
-        <div class="cheat-item"><div class="cheat-cmd">A08</div><div class="cheat-desc">Data integrity failures</div></div>
-        <div class="cheat-item"><div class="cheat-cmd">A09</div><div class="cheat-desc">Logging &amp; monitoring failures</div></div>
-        <div class="cheat-item"><div class="cheat-cmd">A10</div><div class="cheat-desc">Server-side request forgery</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">A08</div><div class="cheat-desc">Software or data integrity failures</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">A09</div><div class="cheat-desc">Logging &amp; alerting failures</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">A10</div><div class="cheat-desc">Mishandling of exceptional conditions</div></div>
       </div>
 
       <h3>XSS — cross-site scripting</h3>
