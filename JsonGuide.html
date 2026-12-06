@@ -442,8 +442,11 @@ const data = type.includes("application/json")
       <h3>Validating in code</h3>
       <p><strong>Ajv</strong> is the most widely used validator for JavaScript and Node.js. Similar libraries exist for every language.</p>
 
-      <pre><code>import Ajv from "ajv";
-const ajv = new Ajv();
+      <pre><code>import Ajv2020 from "ajv/dist/2020";
+import addFormats from "ajv-formats";
+
+const ajv = new Ajv2020();   <span class="cm">// matches draft 2020-12</span>
+addFormats(ajv);             <span class="cm">// enables format: "email"</span>
 
 const validate = ajv.compile(schema);
 
