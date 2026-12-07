@@ -925,12 +925,13 @@ count=1
 
       <details class="accordion" open>
         <summary><span class="arrow">▶</span><span class="tag">ufw</span> Firewall (Uncomplicated Firewall)</summary>
-        <pre><code>sudo ufw status             <span class="cm"># check status</span>
-sudo ufw enable              <span class="cm"># turn on firewall</span>
-sudo ufw default deny        <span class="cm"># deny incoming by default</span>
-sudo ufw allow 22/tcp        <span class="cm"># allow SSH</span>
+        <pre><code>sudo ufw status              <span class="cm"># check status</span>
+sudo ufw default deny incoming  <span class="cm"># block incoming by default</span>
+sudo ufw default allow outgoing <span class="cm"># allow outgoing by default</span>
+sudo ufw allow 22/tcp        <span class="cm"># allow SSH BEFORE enabling (avoids lockout)</span>
 sudo ufw allow 80/tcp        <span class="cm"># allow HTTP</span>
 sudo ufw allow 443/tcp       <span class="cm"># allow HTTPS</span>
+sudo ufw enable              <span class="cm"># turn on firewall (after rules are set)</span>
 sudo ufw deny 23/tcp         <span class="cm"># deny telnet</span>
 sudo ufw delete allow 80     <span class="cm"># remove a rule</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
       </details>
