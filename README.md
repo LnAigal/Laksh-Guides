@@ -1,6 +1,6 @@
 # Laksh Guides
 
-A static, framework-free reference site: one landing page plus nine topic guides.
+A static, framework-free reference site: one landing page plus topic guides.
 
 ## Structure
 

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" >
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NDLH3RKL58"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NDLH3RKL58');
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" >
+  <meta name="theme-color" content="#f8fafc" id="themeColorMeta">
+<script>
+  (function(){
+    document.documentElement.classList.add('js');
+    var t = null;
+    try{ t = localStorage.getItem('theme'); }catch(e){}
+    if(t !== 'light' && t !== 'dark'){
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    var meta = document.getElementById('themeColorMeta');
+    if(meta) meta.content = t === 'dark' ? '#07080e' : '#f8fafc';
+  })();
+</script>
+  <title>HTTP &amp; APIs Guide — Laksh Guides</title>
+  <meta name="description" content="Practical HTTP and APIs guide: requests and responses, methods, status codes, headers, URLs, REST design, JSON bodies, authentication, CORS, errors, curl/fetch, and a cheat sheet." >
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230891b2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/svg%3E" >
+  <link rel="preconnect" href="https://fonts.googleapis.com" >
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin >
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" >
+  <link rel="stylesheet" href="assets/guide.css">
+  <style>
+    .hero-glow{
+      position:absolute; top:-60px; right:-40px;
+      width:200px; height:200px; border-radius:50%;
+      background:radial-gradient(circle,rgba(8,145,178,0.16),transparent 70%);
+      pointer-events:none;
+    }
+    .brand-icon{
+      display:inline-block; width:18px; height:18px;
+      background:var(--text-dim);
+      mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/svg%3E") no-repeat center;
+      -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/svg%3E") no-repeat center;
+      mask-size:contain; -webkit-mask-size:contain;
+      vertical-align:middle; flex-shrink:0;
+    }
+    .brand-icon-accent{ background:#0891b2; }
+    .brand-icon.on-dark{ background:var(--accent-from); }
+  </style>
+</head>
+<body>
+  <div class="orb-container">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div id="overlay"></div>
+  <div id="menu-bar">
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+    <span class="menu-title"><span class="brand-icon on-dark" aria-hidden="true" style="width:16px;height:16px;"></span> HTTP &amp; APIs</span>
+  </div>
+
+  <nav id="sidebar" aria-label="Guide navigation">
+    <div class="logo">
+      <span class="mark"></span> <span class="brand-icon on-dark" aria-hidden="true"></span> HTTP &amp; APIs
+      <button type="button" class="theme-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+      <a href="index.html" class="home-link" title="Back to home">⌂</a>
+    </div>
+    <div class="toc" id="toc-menu">
+      <a href="#intro"><span class="tag-icon">●</span> Introduction</a>
+      <a href="#urls"><span class="tag-icon">🔗</span> URLs &amp; Resources</a>
+      <a href="#requests"><span class="tag-icon">↑</span> Requests</a>
+      <a href="#responses"><span class="tag-icon">↓</span> Responses &amp; Status</a>
+      <a href="#methods"><span class="tag-icon">⚙</span> Methods</a>
+      <a href="#headers"><span class="tag-icon">≡</span> Headers</a>
+      <a href="#bodies"><span class="tag-icon">▤</span> Bodies &amp; JSON</a>
+      <a href="#rest"><span class="tag-icon">⌗</span> REST &amp; Design</a>
+      <a href="#auth"><span class="tag-icon">🔒</span> Authentication</a>
+      <a href="#cors"><span class="tag-icon">⚠</span> CORS, Caching &amp; Errors</a>
+      <a href="#tools"><span class="tag-icon">⌨</span> Tools &amp; Debugging</a>
+      <a href="#cheatsheet"><span class="tag-icon">★</span> Cheat Sheet</a>
+    </div>
+    <div class="sidebar-footer">Laksh Guides</div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="hero-glow"></div>
+      <div class="breadcrumb"><a href="index.html">⌂ Home</a> / HTTP &amp; APIs Guide</div>
+      <h1 class="title"><span class="brand-icon on-dark" aria-hidden="true" style="width:32px;height:32px;"></span> <span class="animated-gradient">HTTP &amp; APIs Guide</span></h1>
+      <p class="subtitle"><span id="typewriter-text">How the web talks — requests, responses, methods, status codes, headers, REST design, JSON bodies, auth, CORS, and the tools to debug it all. Every code block has a Copy button.</span><span class="typewriter-cursor"></span></p>
+      <span class="pill">Copy button on each code block &nbsp;·&nbsp; <span class="badge badge-green">● Beginner</span> <span class="badge badge-blue">● Intermediate</span> <span class="badge badge-amber">● Advanced</span></span>
+    </header>
+
+    <!-- ═══ 1. Introduction ═══ -->
+    <section id="intro" class="card sect-offset">
+      <h2><span class="section-num">01</span> Introduction — How the Web Talks <span class="level level-beginner">Beginner</span></h2>
+
+      <p><strong>HTTP</strong> (HyperText Transfer Protocol) is the protocol browsers, apps, and servers use to exchange messages on the web. An <strong>API</strong> (Application Programming Interface) is a contract that lets one program ask another for data or actions. Most web APIs use HTTP — so when people say "call an API", they usually mean "send an HTTP request".</p>
+
+      <h3>The client–server model</h3>
+      <pre><code>Browser / App (client)  ──request──▶  Server (API)
+Browser / App (client)  ◀─response──  Server (API)</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <ul>
+        <li><strong>Client</strong> — starts the conversation (browser, mobile app, curl, another server).</li>
+        <li><strong>Server</strong> — listens for requests and returns responses.</li>
+        <li><strong>Resource</strong> — the thing being asked for: a page, a user, a list of products, an image.</li>
+      </ul>
+
+      <h3>Key properties</h3>
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">Stateless</div><div class="cheat-desc">Each request stands alone; the server doesn't remember past requests unless you send state (cookies/tokens)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Text-based</div><div class="cheat-desc">HTTP/1.1 messages are readable text; HTTP/2 &amp; 3 are binary on the wire but same semantics</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Request/response</div><div class="cheat-desc">Client asks, server answers — one response per request</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Extensible</div><div class="cheat-desc">Headers and content types let HTTP carry HTML, JSON, images, video, anything</div></div>
+      </div>
+
+      <div class="note"><strong>HTTPS:</strong> HTTP over TLS. Same protocol, but encrypted in transit so others can't read or tamper with it. Always use HTTPS for real apps (see the <a href="SecurityBasicsGuide.html#transport">Security Basics guide</a>).</div>
+    </section>
+
+    <!-- ═══ 2. URLs ═══ -->
+    <section id="urls" class="card sect-offset">
+      <h2><span class="section-num">02</span> URLs &amp; Resources <span class="level level-beginner">Beginner</span></h2>
+
+      <p>A <strong>URL</strong> (Uniform Resource Locator) tells the client where a resource lives and how to reach it.</p>
+
+      <pre><code>https://api.example.com:443/v1/users/42?active=true&amp;sort=name#bio
+└─┬─┘   └──────┬──────┘└┬┘└─────┬─────┘└────────┬────────┘└┬┘
+scheme        host     port    path             query       fragment</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">Scheme</div><div class="cheat-desc"><code class="inline-code">https</code> (or <code class="inline-code">http</code>) — protocol to use</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Host</div><div class="cheat-desc">Domain or IP of the server</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Port</div><div class="cheat-desc">Optional; defaults 443 (https) / 80 (http)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Path</div><div class="cheat-desc">Which resource: <code class="inline-code">/v1/users/42</code></div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Query</div><div class="cheat-desc">Key/value filters: <code class="inline-code">?active=true&amp;sort=name</code></div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Fragment</div><div class="cheat-desc"><code class="inline-code">#bio</code> — client-side only, never sent to server</div></div>
+      </div>
+
+      <h3>Query parameters</h3>
+      <pre><code>GET /products?category=books&amp;limit=10&amp;page=2
+
+<span class="cm"># Build safely in JavaScript (handles encoding)</span>
+const url = new URL("https://api.example.com/products");
+url.searchParams.set("category", "books &amp; zines");
+url.searchParams.set("limit", "10");
+console.log(url.toString());
+<span class="cm">// https://api.example.com/products?category=books+%26+zines&amp;limit=10</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="warn"><strong>⚠ Encoding matters:</strong> Spaces, <code class="inline-code">&amp;</code>, <code class="inline-code">?</code>, <code class="inline-code">=</code> and non-ASCII characters must be URL-encoded. Use <code class="inline-code">URL</code>/<code class="inline-code">URLSearchParams</code> or <code class="inline-code">encodeURIComponent()</code> — never build query strings by hand concatenation.</div>
+    </section>
+
+    <!-- ═══ 3. Requests ═══ -->
+    <section id="requests" class="card sect-offset">
+      <h2><span class="section-num">03</span> Request Anatomy <span class="level level-beginner">Beginner</span></h2>
+
+      <p>An HTTP request has four parts: a <strong>method</strong>, a <strong>path</strong>, <strong>headers</strong>, and an optional <strong>body</strong>.</p>
+
+      <pre><code>POST /v1/users HTTP/1.1          <span class="cm">← start line: METHOD path version</span>
+Host: api.example.com             <span class="cm">← headers</span>
+Content-Type: application/json
+Authorization: Bearer eyJhbG...
+Accept: application/json
+
+{"name":"Laksh","role":"admin"}   <span class="cm">← body (blank line separates headers/body)</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">Start line</div><div class="cheat-desc">Method + path + HTTP version</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Headers</div><div class="cheat-desc">Metadata: format, auth, caching, cookies...</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Blank line</div><div class="cheat-desc">Separates headers from the body</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Body</div><div class="cheat-desc">Optional payload (JSON, form data, file). Usually with POST/PUT/PATCH</div></div>
+      </div>
+
+      <div class="tip"><strong>💡 Tip:</strong> <code class="inline-code">Host</code> is required in HTTP/1.1. The body is not allowed/meaningless for GET in most APIs — send data via query params or (rarely) a body only when the API explicitly defines it.</div>
+    </section>
+
+    <!-- ═══ 4. Responses ═══ -->
+    <section id="responses" class="card sect-offset">
+      <h2><span class="section-num">04</span> Responses &amp; Status Codes <span class="level level-beginner">Beginner</span></h2>
+
+      <p>The server replies with a <strong>status line</strong>, headers, and an optional body.</p>
+
+      <pre><code>HTTP/1.1 201 Created              <span class="cm">← version status-code reason</span>
+Content-Type: application/json
+Location: /v1/users/42
+
+{"id":42,"name":"Laksh","role":"admin"}</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Status code families</h3>
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">1xx</div><div class="cheat-desc">Informational (rare in everyday API work)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">2xx</div><div class="cheat-desc">Success — the request worked</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">3xx</div><div class="cheat-desc">Redirect — look somewhere else</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">4xx</div><div class="cheat-desc">Client error — bad request/auth/missing resource</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">5xx</div><div class="cheat-desc">Server error — server failed to handle a valid request</div></div>
+      </div>
+
+      <h3>Common status codes</h3>
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">200 OK</div><div class="cheat-desc">Success (often with a body)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">201 Created</div><div class="cheat-desc">New resource created</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">204 No Content</div><div class="cheat-desc">Success, no body (e.g. delete)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">301 / 308</div><div class="cheat-desc">Permanent redirect (308 keeps method)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">302 / 307</div><div class="cheat-desc">Temporary redirect (307 keeps method)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">304 Not Modified</div><div class="cheat-desc">Use your cached copy</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">400 Bad Request</div><div class="cheat-desc">Malformed or invalid input</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">401 Unauthorized</div><div class="cheat-desc">Not authenticated (who are you?)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">403 Forbidden</div><div class="cheat-desc">Authenticated but not allowed</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">404 Not Found</div><div class="cheat-desc">Resource doesn't exist</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">405 Method Not Allowed</div><div class="cheat-desc">Wrong method for this URL</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">409 Conflict</div><div class="cheat-desc">State conflict (e.g. duplicate)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">415 Unsupported Media Type</div><div class="cheat-desc">Server can't handle the Content-Type</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">429 Too Many Requests</div><div class="cheat-desc">Rate limited — slow down</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">500 Internal Server Error</div><div class="cheat-desc">Server bug/crash</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">502 / 503 / 504</div><div class="cheat-desc">Bad gateway / unavailable / timeout</div></div>
+      </div>
+
+      <div class="warn"><strong>⚠ 401 vs 403:</strong> <code class="inline-code">401</code> means "I don't know who you are" (missing/invalid credentials). <code class="inline-code">403</code> means "I know who you are, but you can't do this."</div>
+    </section>
+
+    <!-- ═══ 5. Methods ═══ -->
+    <section id="methods" class="card sect-offset">
+      <h2><span class="section-num">05</span> HTTP Methods <span class="level level-beginner">Beginner</span></h2>
+
+      <p>The method tells the server what action you want to perform on a resource.</p>
+
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">GET</div><div class="cheat-desc">Read a resource. No body. Should not change server state.</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">POST</div><div class="cheat-desc">Create a resource or trigger an action. Has a body.</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">PUT</div><div class="cheat-desc">Replace a resource completely (idempotent).</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">PATCH</div><div class="cheat-desc">Partially update a resource.</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">DELETE</div><div class="cheat-desc">Remove a resource.</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">HEAD</div><div class="cheat-desc">Like GET but returns headers only (no body).</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">OPTIONS</div><div class="cheat-desc">Asks what methods are allowed; used by CORS preflight.</div></div>
+      </div>
+
+      <h3>Safe &amp; idempotent</h3>
+      <ul>
+        <li><strong>Safe</strong> — doesn't change server state. <code class="inline-code">GET</code>, <code class="inline-code">HEAD</code>, <code class="inline-code">OPTIONS</code>.</li>
+        <li><strong>Idempotent</strong> — doing it once or 10 times has the same effect. <code class="inline-code">GET</code>, <code class="inline-code">PUT</code>, <code class="inline-code">DELETE</code>, <code class="inline-code">HEAD</code>, <code class="inline-code">OPTIONS</code>. <code class="inline-code">POST</code> is <em>not</em> idempotent (two POSTs may create two records).</li>
+      </ul>
+
+      <pre><code>GET    /users        <span class="cm"># list users</span>
+GET    /users/42     <span class="cm"># get one user</span>
+POST   /users        <span class="cm"># create a user</span>
+PUT    /users/42     <span class="cm"># replace user 42</span>
+PATCH  /users/42     <span class="cm"># update some fields of user 42</span>
+DELETE /users/42     <span class="cm"># delete user 42</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="tip"><strong>💡 Tip:</strong> Use <code class="inline-code">PUT</code> when the client sends the full replacement. Use <code class="inline-code">PATCH</code> when sending only the fields that changed.</div>
+    </section>
+
+    <!-- ═══ 6. Headers ═══ -->
+    <section id="headers" class="card sect-offset">
+      <h2><span class="section-num">06</span> Headers <span class="level level-intermediate">Intermediate</span></h2>
+
+      <p>Headers are key–value metadata sent with requests and responses. Header names are case-insensitive (<code class="inline-code">Content-Type</code> = <code class="inline-code">content-type</code>).</p>
+
+      <h3>Common request headers</h3>
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">Accept</div><div class="cheat-desc">Response formats the client can handle (<code class="inline-code">application/json</code>)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Content-Type</div><div class="cheat-desc">Format of the request body</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Authorization</div><div class="cheat-desc">Credentials (Bearer token, Basic, etc.)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">User-Agent</div><div class="cheat-desc">Identifies the client software</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Cookie</div><div class="cheat-desc">Cookies previously set by the server</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Cache-Control</div><div class="cheat-desc">Caching rules</div></div>
+      </div>
+
+      <h3>Common response headers</h3>
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">Content-Type</div><div class="cheat-desc">Format of the response body</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Content-Length</div><div class="cheat-desc">Body size in bytes</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Set-Cookie</div><div class="cheat-desc">Ask the client to store a cookie</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Location</div><div class="cheat-desc">URL for redirects / newly created resources</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Cache-Control</div><div class="cheat-desc">How long the response can be cached</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Access-Control-Allow-Origin</div><div class="cheat-desc">CORS: which origins may read this</div></div>
+      </div>
+
+      <pre><code><span class="cm"># See headers with curl</span>
+curl -i https://api.example.com/users/42
+
+<span class="cm"># -v shows request AND response headers</span>
+curl -v https://api.example.com/users/42</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+    </section>
+
+    <!-- ═══ 7. Bodies & JSON ═══ -->
+    <section id="bodies" class="card sect-offset">
+      <h2><span class="section-num">07</span> Bodies, JSON &amp; Content Types <span class="level level-intermediate">Intermediate</span></h2>
+
+      <p>The body carries the actual data. The <code class="inline-code">Content-Type</code> header tells the receiver how to parse it.</p>
+
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">application/json</div><div class="cheat-desc">JSON — the default for modern APIs</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">application/x-www-form-urlencoded</div><div class="cheat-desc">HTML form submission (<code class="inline-code">a=1&amp;b=2</code>)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">multipart/form-data</div><div class="cheat-desc">File uploads / mixed form fields</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">text/plain</div><div class="cheat-desc">Plain text</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">text/html</div><div class="cheat-desc">HTML documents</div></div>
+      </div>
+
+      <h3>JSON request with fetch</h3>
+      <pre><code>const res = await fetch("https://api.example.com/users", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",   <span class="cm">// body format</span>
+    "Accept": "application/json"           <span class="cm">// desired response format</span>
+  },
+  body: JSON.stringify({ name: "Laksh", role: "admin" })
+});
+
+if (!res.ok) {
+  throw new Error(`HTTP ${res.status}`);
+}
+
+const data = await res.json();  <span class="cm">// parse JSON response body</span>
+console.log(data);</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="warn"><strong>⚠ Common mistake:</strong> Forgetting <code class="inline-code">Content-Type: application/json</code> or forgetting <code class="inline-code">JSON.stringify()</code>. The server will receive malformed input and often reply with <code class="inline-code">400</code> or <code class="inline-code">415</code>.</div>
+
+      <h3>Form data (file upload)</h3>
+      <pre><code>const form = new FormData();
+form.append("name", "Laksh");
+form.append("avatar", fileInput.files[0]);
+
+<span class="cm">// Don't set Content-Type manually for FormData —
+// the browser adds the correct multipart boundary.</span>
+await fetch("/upload", { method: "POST", body: form });</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+    </section>
+
+    <!-- ═══ 8. REST ═══ -->
+    <section id="rest" class="card sect-offset">
+      <h2><span class="section-num">08</span> REST &amp; API Design <span class="level level-intermediate">Intermediate</span></h2>
+
+      <p><strong>REST</strong> (Representational State Transfer) is a common style for designing HTTP APIs around resources. A good REST API is predictable: URLs name things, methods describe actions.</p>
+
+      <h3>Resource-oriented URLs</h3>
+      <pre><code><span class="cm"># Good: nouns, plural collections, clear hierarchy</span>
+GET    /users
+GET    /users/42
+GET    /users/42/posts
+POST   /users/42/posts
+DELETE /posts/7
+
+<span class="cm"># Avoid: verbs in URLs (the method already is the verb)</span>
+POST   /createUser
+GET    /getUserById?id=42</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Practical conventions</h3>
+      <ul>
+        <li><strong>Use nouns</strong> for resources, <strong>HTTP methods</strong> for actions.</li>
+        <li><strong>Use plural collections</strong>: <code class="inline-code">/users</code>, not <code class="inline-code">/user</code>.</li>
+        <li><strong>Nest for ownership</strong>, but don't go too deep (<code class="inline-code">/users/42/posts</code> is fine).</li>
+        <li><strong>Use query params</strong> for filtering, sorting, pagination: <code class="inline-code">?page=2&amp;limit=20&amp;sort=-createdAt</code>.</li>
+        <li><strong>Return consistent JSON shapes</strong> and meaningful status codes.</li>
+        <li><strong>Version when needed</strong>: <code class="inline-code">/v1/users</code> or a version header.</li>
+      </ul>
+
+      <h3>Example error response</h3>
+      <pre><code>HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "validation_error",
+    "message": "email is required",
+    "field": "email"
+  }
+}</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="note"><strong>Note:</strong> REST is a style, not a law. GraphQL, gRPC, and plain RPC-style endpoints are also valid choices depending on the problem. Pick the simplest tool that fits.</div>
+    </section>
+
+    <!-- ═══ 9. Auth ═══ -->
+    <section id="auth" class="card sect-offset">
+      <h2><span class="section-num">09</span> Authentication <span class="level level-intermediate">Intermediate</span></h2>
+
+      <p>APIs need to know <em>who</em> is calling (authentication) and <em>what they can do</em> (authorization). Credentials travel in headers — never in URLs.</p>
+
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">API key</div><div class="cheat-desc">Simple secret for server-to-server or project identification</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Bearer token</div><div class="cheat-desc">Opaque token or JWT sent as <code class="inline-code">Authorization: Bearer &lt;token&gt;</code></div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Session cookie</div><div class="cheat-desc">Browser sends cookie automatically; server looks up session</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">OAuth 2.0</div><div class="cheat-desc">Delegated access ("Sign in with Google", third-party API access)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Basic auth</div><div class="cheat-desc">Base64 username:password. Only over HTTPS; prefer tokens.</div></div>
+      </div>
+
+      <pre><code><span class="cm"># Bearer token (common for APIs)</span>
+curl https://api.example.com/me \
+  -H "Authorization: Bearer YOUR_TOKEN"
+
+<span class="cm"># API key in a header (name varies by API)</span>
+curl https://api.example.com/data \
+  -H "X-API-Key: YOUR_API_KEY"</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="warn"><strong>⚠ Never put secrets in URLs:</strong> Query strings end up in browser history, server logs, and referrer headers. Use the <code class="inline-code">Authorization</code> header. Also never hardcode real tokens in frontend source or git repos — use environment variables.</div>
+
+      <div class="note"><strong>Rule of thumb:</strong> <code class="inline-code">401 Unauthorized</code> = missing/bad credentials. <code class="inline-code">403 Forbidden</code> = valid credentials, insufficient permission.</div>
+    </section>
+
+    <!-- ═══ 10. CORS, Caching, Errors ═══ -->
+    <section id="cors" class="card sect-offset">
+      <h2><span class="section-num">10</span> CORS, Caching &amp; Errors <span class="level level-advanced">Advanced</span></h2>
+
+      <h3>CORS</h3>
+      <p><strong>CORS</strong> (Cross-Origin Resource Sharing) is a browser safety rule. A page at <code class="inline-code">https://app.com</code> can't read responses from <code class="inline-code">https://api.other.com</code> unless that API explicitly allows it.</p>
+
+      <pre><code><span class="cm"># Server response allows requests from one origin</span>
+Access-Control-Allow-Origin: https://app.com
+Access-Control-Allow-Methods: GET, POST, PUT, DELETE
+Access-Control-Allow-Headers: Content-Type, Authorization</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <ul>
+        <li>CORS is enforced by <strong>browsers</strong>, not by curl/servers.</li>
+        <li>For "non-simple" requests, the browser sends a preflight <code class="inline-code">OPTIONS</code> request first.</li>
+        <li>Fix CORS on the <strong>server</strong> (set headers). It is not a frontend bug you can solve with <code class="inline-code">fetch</code> options.</li>
+      </ul>
+
+      <div class="warn"><strong>⚠ CORS is not security:</strong> It doesn't stop non-browser clients. Real protection is authentication + authorization on the server.</div>
+
+      <h3>Caching</h3>
+      <pre><code><span class="cm"># Response can be cached for 60 seconds</span>
+Cache-Control: max-age=60
+
+<span class="cm"># Revalidate before using cached copy</span>
+Cache-Control: no-cache
+
+<span class="cm"># Never store (sensitive data)</span>
+Cache-Control: no-store</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Rate limits &amp; retries</h3>
+      <ul>
+        <li><code class="inline-code">429 Too Many Requests</code> means slow down. Respect <code class="inline-code">Retry-After</code> if present.</li>
+        <li>Retry transient failures (<code class="inline-code">502/503/504</code>, network errors) with backoff — not <code class="inline-code">400</code> validation errors.</li>
+        <li>Make retries safe: idempotent methods are easy to retry; POST may need an idempotency key.</li>
+      </ul>
+
+      <div class="tip"><strong>💡 Tip:</strong> Design errors for humans and machines: a stable <code class="inline-code">code</code>, a readable <code class="inline-code">message</code>, and optional <code class="inline-code">field</code>/<code class="inline-code">details</code>. Don't leak stack traces or secrets in error responses.</div>
+    </section>
+
+    <!-- ═══ 11. Tools ═══ -->
+    <section id="tools" class="card sect-offset">
+      <h2><span class="section-num">11</span> Tools &amp; Debugging <span class="level level-beginner">Beginner</span></h2>
+
+      <h3>curl (terminal)</h3>
+      <pre><code><span class="cm"># GET</span>
+curl https://api.example.com/users/42
+
+<span class="cm"># POST JSON</span>
+curl -X POST https://api.example.com/users \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer TOKEN" \
+  -d '{"name":"Laksh","role":"admin"}'
+
+<span class="cm"># Show status + headers + body</span>
+curl -i https://api.example.com/users/42
+
+<span class="cm"># Verbose (debug request/response)</span>
+curl -v https://api.example.com/users/42</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Browser DevTools</h3>
+      <ul>
+        <li><strong>Network tab</strong> — see every request: URL, method, status, headers, payload, response, timing.</li>
+        <li>Click a request → <strong>Headers</strong> / <strong>Payload</strong> / <strong>Response</strong> / <strong>Preview</strong>.</li>
+        <li>Right-click a request → <strong>Copy as cURL</strong> to replay it in terminal.</li>
+        <li>Use <strong>Preserve log</strong> to keep requests across page navigations.</li>
+      </ul>
+
+      <h3>fetch (JavaScript)</h3>
+      <pre><code>async function getUser(id) {
+  const res = await fetch(`/api/users/${id}`, {
+    headers: { "Accept": "application/json" }
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="tip"><strong>💡 Tip:</strong> When an API call fails, check in this order: URL/path, method, status code, response body (error message), request headers (especially <code class="inline-code">Content-Type</code> and <code class="inline-code">Authorization</code>), then CORS/network.</div>
+    </section>
+
+    <!-- ═══ 12. Cheat Sheet ═══ -->
+    <section id="cheatsheet" class="card sect-offset">
+      <h2><span class="section-num">12</span> Cheat Sheet <span class="level level-beginner">Beginner</span></h2>
+
+      <h3>Request checklist</h3>
+      <ul>
+        <li>Correct <strong>method</strong> and <strong>URL</strong></li>
+        <li><code class="inline-code">Content-Type: application/json</code> when sending JSON</li>
+        <li><code class="inline-code">Authorization</code> header when required</li>
+        <li>Body is <code class="inline-code">JSON.stringify()</code>'d (not a raw object)</li>
+        <li>Handle non-2xx responses (<code class="inline-code">fetch</code> won't throw automatically)</li>
+      </ul>
+
+      <h3>Quick reference</h3>
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">GET</div><div class="cheat-desc">Read</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">POST</div><div class="cheat-desc">Create / action</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">PUT</div><div class="cheat-desc">Replace</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">PATCH</div><div class="cheat-desc">Partial update</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">DELETE</div><div class="cheat-desc">Remove</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">200 / 201 / 204</div><div class="cheat-desc">OK / Created / No Content</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">400 / 401 / 403 / 404</div><div class="cheat-desc">Bad / unauth / forbidden / missing</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">429 / 5xx</div><div class="cheat-desc">Rate limited / server error</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">?a=1&amp;b=2</div><div class="cheat-desc">Query params (filter/page/sort)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Authorization: Bearer ...</div><div class="cheat-desc">Token auth header</div></div>
+      </div>
+
+      <div class="note"><strong>Next steps:</strong> Pair this with the <a href="JsonGuide.html">JSON Guide</a> (data format), <a href="JavaScriptGuide.html#fetch">JavaScript Guide</a> (fetch/async), <a href="WebDevToolsGuide.html">Web Dev Tools</a> (Network tab), and <a href="SecurityBasicsGuide.html">Security Basics</a> (HTTPS, cookies, auth).</div>
+    </section>
+
+    <footer class="footer-note">
+      <p>Made as a practical reference. Test requests with <code class="inline-code">curl -v</code> and inspect real traffic in the Network tab.</p>
+    </footer>
+  </main>
+
+  <button type="button" id="back-top" aria-label="Back to top">↑</button>
+  <script src="assets/guide.js" defer></script>
+</body>
+</html>
