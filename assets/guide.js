@@ -296,24 +296,27 @@
         if (!btn || btn.dataset.confettiBound) return;
         btn.dataset.confettiBound = 'true';
         btn.addEventListener('click', () => {
-          const rect = btn.getBoundingClientRect();
-          const container = document.createElement('div');
-          container.className = 'confetti-container';
-          container.style.left = (rect.left + rect.width / 2) + 'px';
-          container.style.top = (rect.top + rect.height / 2) + 'px';
-          const colors = ['#6366f1', '#8b5cf6', '#a855f7', '#06b6d4', '#10b981', '#f59e0b', '#f43f5e'];
-          for (let i = 0; i < 12; i++) {
-            const c = document.createElement('div');
-            c.className = 'confetti';
-            c.style.background = colors[Math.floor(Math.random() * colors.length)];
-            c.style.width = (4 + Math.random() * 4) + 'px';
-            c.style.height = (4 + Math.random() * 4) + 'px';
-            c.style.animationDuration = (0.5 + Math.random() * 0.6) + 's';
-            c.style.transform = `translate(${(Math.random() - 0.5) * 40}px, ${(Math.random() - 0.5) * 20}px)`;
-            container.appendChild(c);
-          }
-          document.body.appendChild(container);
-          setTimeout(() => container.remove(), 1200);
+          setTimeout(() => {
+            if (!btn.classList.contains('copied')) return;
+            const rect = btn.getBoundingClientRect();
+            const container = document.createElement('div');
+            container.className = 'confetti-container';
+            container.style.left = (rect.left + rect.width / 2) + 'px';
+            container.style.top = (rect.top + rect.height / 2) + 'px';
+            const colors = ['#6366f1', '#8b5cf6', '#a855f7', '#06b6d4', '#10b981', '#f59e0b', '#f43f5e'];
+            for (let i = 0; i < 12; i++) {
+              const c = document.createElement('div');
+              c.className = 'confetti';
+              c.style.background = colors[Math.floor(Math.random() * colors.length)];
+              c.style.width = (4 + Math.random() * 4) + 'px';
+              c.style.height = (4 + Math.random() * 4) + 'px';
+              c.style.animationDuration = (0.5 + Math.random() * 0.6) + 's';
+              c.style.transform = `translate(${(Math.random() - 0.5) * 40}px, ${(Math.random() - 0.5) * 20}px)`;
+              container.appendChild(c);
+            }
+            document.body.appendChild(container);
+            setTimeout(() => container.remove(), 1200);
+          }, 60);
         });
       });
     })();
