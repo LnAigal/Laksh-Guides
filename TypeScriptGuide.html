@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" >
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NDLH3RKL58"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NDLH3RKL58');
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" >
+  <meta name="theme-color" content="#f8fafc" id="themeColorMeta">
+<script>
+  (function(){
+    document.documentElement.classList.add('js');
+    var t = null;
+    try{ t = localStorage.getItem('theme'); }catch(e){}
+    if(t !== 'light' && t !== 'dark'){
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    var meta = document.getElementById('themeColorMeta');
+    if(meta) meta.content = t === 'dark' ? '#07080e' : '#f8fafc';
+  })();
+</script>
+  <title>TypeScript Guide — Laksh Guides</title>
+  <meta name="description" content="Practical TypeScript guide: types, inference, functions, objects, narrowing, generics, utility types, tsconfig, async code, and common pitfalls for JavaScript developers." >
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%233178c6'/%3E%3Cpath d='M3.4 11.6h8.8v1.8H5.7v6.1H3.4zm11.7-.5c2.4 0 4 1.5 4 3.9s-1.6 4-4 4c-1.2 0-2.3-.4-3-1.2l1.3-1.3c.5.5 1 .8 1.7.8.9 0 1.6-.6 1.6-1.5s-.7-1.5-1.6-1.5c-.6 0-1.1.2-1.5.6l-1.4-1.1.5-2.7h4.6v1.8h-3l-.2 1.2c.5-.5 1.2-.8 2.1-.8z' fill='white'/%3E%3C/svg%3E" >
+  <link rel="preconnect" href="https://fonts.googleapis.com" >
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin >
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" >
+  <link rel="stylesheet" href="assets/guide.css">
+  <style>
+    .hero-glow{
+      position:absolute; top:-60px; right:-40px;
+      width:200px; height:200px; border-radius:50%;
+      background:radial-gradient(circle,rgba(49,120,198,0.18),transparent 70%);
+      pointer-events:none;
+    }
+    .brand-icon{
+      display:inline-block; width:18px; height:18px;
+      background:var(--text-dim);
+      mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0H1.125zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z'/%3E%3C/svg%3E") no-repeat center;
+      -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0H1.125zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z'/%3E%3C/svg%3E") no-repeat center;
+      mask-size:contain; -webkit-mask-size:contain;
+      vertical-align:middle; flex-shrink:0;
+    }
+    .brand-icon-accent{ background:#3178c6; }
+    .brand-icon.on-dark{ background:var(--accent-from); }
+  </style>
+</head>
+<body>
+  <div class="orb-container">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div id="overlay"></div>
+  <div id="menu-bar">
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+    <span class="menu-title"><span class="brand-icon on-dark" aria-hidden="true" style="width:16px;height:16px;"></span> TypeScript</span>
+  </div>
+
+  <nav id="sidebar" aria-label="Guide navigation">
+    <div class="logo">
+      <span class="mark"></span> <span class="brand-icon on-dark" aria-hidden="true"></span> TypeScript
+      <button type="button" class="theme-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+      <a href="index.html" class="home-link" title="Back to home">⌂</a>
+    </div>
+    <div class="toc" id="toc-menu">
+      <a href="#intro"><span class="tag-icon">●</span> Introduction</a>
+      <a href="#setup"><span class="tag-icon">⚙</span> Setup &amp; Compilation</a>
+      <a href="#basics"><span class="tag-icon">▤</span> Basic Types</a>
+      <a href="#functions"><span class="tag-icon">ƒ</span> Functions</a>
+      <a href="#objects"><span class="tag-icon">⌗</span> Interfaces &amp; Type Aliases</a>
+      <a href="#narrowing"><span class="tag-icon">◆</span> Unions &amp; Narrowing</a>
+      <a href="#generics"><span class="tag-icon">⟨⟩</span> Generics</a>
+      <a href="#utilities"><span class="tag-icon">★</span> Utility Types</a>
+      <a href="#config"><span class="tag-icon">≡</span> tsconfig</a>
+      <a href="#async"><span class="tag-icon">⏳</span> Async &amp; DOM</a>
+      <a href="#gotchas"><span class="tag-icon">⚠</span> Gotchas</a>
+      <a href="#cheatsheet"><span class="tag-icon">✓</span> Cheat Sheet</a>
+    </div>
+    <div class="sidebar-footer">Laksh Guides</div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="hero-glow"></div>
+      <div class="breadcrumb"><a href="index.html">⌂ Home</a> / TypeScript Guide</div>
+      <h1 class="title"><span class="brand-icon on-dark" aria-hidden="true" style="width:32px;height:32px;"></span> <span class="animated-gradient">TypeScript Guide</span></h1>
+      <p class="subtitle"><span id="typewriter-text">JavaScript with a type checker — basic types, inference, functions, interfaces, unions, narrowing, generics, utility types, tsconfig, and the pitfalls that trip up beginners. Every code block has a Copy button.</span><span class="typewriter-cursor"></span></p>
+      <span class="pill">Copy button on each code block &nbsp;·&nbsp; <span class="badge badge-green">● Beginner</span> <span class="badge badge-blue">● Intermediate</span></span>
+    </header>
+
+    <!-- ═══ 1. Introduction ═══ -->
+    <section id="intro" class="card sect-offset">
+      <h2><span class="section-num">01</span> Introduction — JavaScript With Types <span class="level level-beginner">Beginner</span></h2>
+
+      <p><strong>TypeScript</strong> (TS) is a superset of JavaScript: it adds type annotations and a compiler that catches many mistakes <em>before</em> your code runs. It compiles to plain JavaScript, so it runs anywhere JavaScript runs — browsers, Node.js, Deno, Bun.</p>
+
+      <pre><code><span class="cm">// JavaScript — no type checking</span>
+function greet(name) { return "Hello, " + name; }
+greet(42);  <span class="cm">// runtime error / weird output</span>
+
+<span class="cm">// TypeScript — caught before running</span>
+function greet(name: string): string { return "Hello, " + name; }
+greet(42);  <span class="cm">// TS error: Argument of type 'number' is not assignable to 'string'</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>What TypeScript gives you</h3>
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">Static checks</div><div class="cheat-desc">Catch typos, wrong argument types, missing properties at compile time</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Editor power</div><div class="cheat-desc">Autocomplete, inline docs, safe refactors, "go to definition"</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Self-documenting code</div><div class="cheat-desc">Types describe the shape of data and function contracts</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">No runtime cost</div><div class="cheat-desc">Types are erased when compiled to JS (but see Gotchas)</div></div>
+      </div>
+
+      <div class="note"><strong>Note:</strong> TypeScript does not make JavaScript "typed at runtime". Types are erased; they help you during development, not against hostile input. Validate untrusted data (API responses, form input) at runtime with a schema library.</div>
+    </section>
+
+    <!-- ═══ 2. Setup ═══ -->
+    <section id="setup" class="card sect-offset">
+      <h2><span class="section-num">02</span> Setup &amp; Compilation <span class="level level-beginner">Beginner</span></h2>
+
+      <pre><code><span class="cm"># Install globally (or as a dev dependency per project)</span>
+npm install -g typescript
+
+<span class="cm"># Check the version / compiler</span>
+tsc --version
+
+<span class="cm"># Compile a file: app.ts → app.js</span>
+tsc app.ts
+
+<span class="cm"># Type-check without emitting JS</span>
+tsc --noEmit app.ts
+
+<span class="cm"># Watch mode (recompile on changes)</span>
+tsc --watch</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>A minimal project</h3>
+      <pre><code>mkdir my-ts-app &amp;&amp; cd my-ts-app
+npm init -y
+npm install -D typescript
+npx tsc --init        <span class="cm"># creates tsconfig.json</span>
+
+<span class="cm"># edit src/index.ts, then:</span>
+npx tsc               <span class="cm"># compiles to dist/ (per tsconfig)</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="tip"><strong>💡 Tip:</strong> In real projects, TypeScript is usually run by a bundler/dev server (Vite, Next.js, tsx) rather than calling <code class="inline-code">tsc</code> manually. The compiler still checks types in the background.</div>
+    </section>
+
+    <!-- ═══ 3. Basics ═══ -->
+    <section id="basics" class="card sect-offset">
+      <h2><span class="section-num">03</span> Basic Types &amp; Inference <span class="level level-beginner">Beginner</span></h2>
+
+      <p>TypeScript can often <strong>infer</strong> types from values, so you don't need to annotate everything.</p>
+
+      <pre><code><span class="cm">// Explicit annotations</span>
+let name: string = "Laksh";
+let age: number = 22;
+let isStudent: boolean = true;
+let anything: unknown = "maybe";
+
+<span class="cm">// Inference — TS already knows these</span>
+let city = "Mangalore";   <span class="cm">// inferred string</span>
+let count = 10;           <span class="cm">// inferred number</span>
+let items = [1, 2, 3];    <span class="cm">// inferred number[]</span>
+
+<span class="cm">// Arrays, tuples, special types</span>
+let nums: number[] = [1, 2, 3];
+let nums2: Array&lt;number&gt; = [4, 5];
+let pair: [string, number] = ["age", 22];
+let nothing: null = null;
+let undef: undefined = undefined;
+let neverReturns: never;  <span class="cm">// value that never occurs</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">string / number / boolean</div><div class="cheat-desc">Primitive values</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">T[] / Array&lt;T&gt;</div><div class="cheat-desc">Arrays of a type</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">[T, U]</div><div class="cheat-desc">Tuple — fixed length and positions</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">any</div><div class="cheat-desc">Escape hatch — disables checking. Avoid.</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">unknown</div><div class="cheat-desc">Safe "anything" — must narrow before use</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">never</div><div class="cheat-desc">No value (e.g. function that always throws)</div></div>
+      </div>
+
+      <div class="warn"><strong>⚠ Prefer <code class="inline-code">unknown</code> over <code class="inline-code">any</code>:</strong> <code class="inline-code">any</code> turns off type checking for that value. <code class="inline-code">unknown</code> forces you to check what it is before using it.</div>
+    </section>
+
+    <!-- ═══ 4. Functions ═══ -->
+    <section id="functions" class="card sect-offset">
+      <h2><span class="section-num">04</span> Functions <span class="level level-beginner">Beginner</span></h2>
+
+      <pre><code><span class="cm">// Parameter and return types</span>
+function add(a: number, b: number): number {
+  return a + b;
+}
+
+<span class="cm">// Arrow function</span>
+const multiply = (a: number, b: number): number =&gt; a * b;
+
+<span class="cm">// Optional parameter (?): may be undefined</span>
+function greet(name: string, title?: string): string {
+  return title ? `${title} ${name}` : name;
+}
+
+<span class="cm">// Default parameter</span>
+function power(base: number, exponent = 2): number {
+  return base ** exponent;
+}
+
+<span class="cm">// Rest parameter</span>
+function sum(...nums: number[]): number {
+  return nums.reduce((total, n) =&gt; total + n, 0);
+}
+
+<span class="cm">// void = no meaningful return value</span>
+function log(message: string): void {
+  console.log(message);
+}</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Function types</h3>
+      <pre><code>type MathFn = (a: number, b: number) =&gt; number;
+
+const subtract: MathFn = (a, b) =&gt; a - b;  <span class="cm">// params inferred</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="tip"><strong>💡 Tip:</strong> You usually don't need to annotate the return type — TS infers it. Add it for public APIs or when you want an explicit contract.</div>
+    </section>
+
+    <!-- ═══ 5. Interfaces & type aliases ═══ -->
+    <section id="objects" class="card sect-offset">
+      <h2><span class="section-num">05</span> Interfaces &amp; Type Aliases <span class="level level-beginner">Beginner</span></h2>
+
+      <p>Use an <strong>interface</strong> or <strong>type alias</strong> to describe the shape of an object.</p>
+
+      <pre><code><span class="cm">// Interface — good for object shapes, can be extended</span>
+interface User {
+  readonly id: number;       <span class="cm">// can't be reassigned after creation</span>
+  name: string;
+  email?: string;            <span class="cm">// optional</span>
+  roles: string[];
+}
+
+<span class="cm">// Type alias — can also name unions, tuples, functions</span>
+type ID = number | string;
+type Point = [number, number];
+
+const user: User = {
+  id: 1,
+  name: "Laksh",
+  roles: ["admin", "editor"]
+};</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Extending types</h3>
+      <pre><code>interface Person { name: string; }
+interface Employee extends Person {
+  company: string;
+}
+
+type Animal = { name: string };
+type Dog = Animal &amp; { breed: string };  <span class="cm">// intersection</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">interface</div><div class="cheat-desc">Object shape; can be declaration-merged and <code class="inline-code">extends</code></div></div>
+        <div class="cheat-item"><div class="cheat-cmd">type</div><div class="cheat-desc">Any type alias; unions/intersections; cannot be reopened</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">readonly</div><div class="cheat-desc">Prevents reassignment of a property</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">?</div><div class="cheat-desc">Optional property (may be undefined)</div></div>
+      </div>
+
+      <div class="note"><strong>Rule of thumb:</strong> use <code class="inline-code">interface</code> for object shapes you may extend; use <code class="inline-code">type</code> when you need unions, intersections, or computed/mapped types. Both are fine for most cases.</div>
+    </section>
+
+    <!-- ═══ 6. Narrowing ═══ -->
+    <section id="narrowing" class="card sect-offset">
+      <h2><span class="section-num">06</span> Unions &amp; Narrowing <span class="level level-intermediate">Intermediate</span></h2>
+
+      <p>A <strong>union</strong> lets a value be one of several types. <strong>Narrowing</strong> is how you prove which one it is before using it.</p>
+
+      <pre><code>let id: number | string;
+id = 42;
+id = "abc";
+<span class="cm">// id.toUpperCase();  ← error: could be a number</span>
+
+function printLength(value: string | string[]): number {
+  if (typeof value === "string") {
+    return value.length;      <span class="cm">// narrowed to string</span>
+  }
+  return value.length;        <span class="cm">// narrowed to string[]</span>
+}
+
+type Circle = { kind: "circle"; radius: number };
+type Square = { kind: "square"; side: number };
+type Shape = Circle | Square;
+
+function area(shape: Shape): number {
+  switch (shape.kind) {        <span class="cm">// discriminated union</span>
+    case "circle": return Math.PI * shape.radius ** 2;
+    case "square": return shape.side ** 2;
+  }
+}</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Common narrowing tools</h3>
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">typeof</div><div class="cheat-desc">Primitives: string, number, boolean, bigint, symbol, function, object</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">instanceof</div><div class="cheat-desc">Class instances (Date, Error, custom classes)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">"key" in obj</div><div class="cheat-desc">Checks whether a property exists</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Array.isArray()</div><div class="cheat-desc">Distinguishes arrays from other objects</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">truthiness</div><div class="cheat-desc">if (value) removes null/undefined/""</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">type predicate</div><div class="cheat-desc">Custom guard: <code class="inline-code">x is string</code></div></div>
+      </div>
+
+      <pre><code>function isString(value: unknown): value is string {
+  return typeof value === "string";
+}
+
+let data: unknown = "hello";
+if (isString(data)) {
+  console.log(data.toUpperCase());  <span class="cm">// OK — narrowed to string</span>
+}</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+    </section>
+
+    <!-- ═══ 7. Generics ═══ -->
+    <section id="generics" class="card sect-offset">
+      <h2><span class="section-num">07</span> Generics <span class="level level-intermediate">Intermediate</span></h2>
+
+      <p>Generics let you write reusable code that keeps type information. Think of them as "type parameters".</p>
+
+      <pre><code><span class="cm">// identity: whatever goes in comes out, with its type preserved</span>
+function identity&lt;T&gt;(value: T): T {
+  return value;
+}
+
+const a = identity(42);      <span class="cm">// number</span>
+const b = identity("hi");    <span class="cm">// string</span>
+
+<span class="cm">// Generic interface</span>
+interface Box&lt;T&gt; { value: T; }
+const numberBox: Box&lt;number&gt; = { value: 7 };
+
+<span class="cm">// Constraint: T must have a length property</span>
+function longest&lt;T extends { length: number }&gt;(a: T, b: T): T {
+  return a.length &gt;= b.length ? a : b;
+}
+
+longest([1, 2], [1]);  <span class="cm">// number[]</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Generic utility you already use</h3>
+      <pre><code><span class="cm">// API response wrapper</span>
+type ApiResponse&lt;T&gt; = {
+  data: T;
+  error?: string;
+};
+
+const users: ApiResponse&lt;{ id: number; name: string }[]&gt; = {
+  data: [{ id: 1, name: "Laksh" }]
+};</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="tip"><strong>💡 Tip:</strong> Don't add a generic just because you can. Use them when a function/type works with many types and you want the caller's type preserved.</div>
+    </section>
+
+    <!-- ═══ 8. Utility types ═══ -->
+    <section id="utilities" class="card sect-offset">
+      <h2><span class="section-num">08</span> Utility Types <span class="level level-intermediate">Intermediate</span></h2>
+
+      <p>TypeScript ships with built-in helpers that transform types.</p>
+
+      <pre><code>interface User {
+  id: number;
+  name: string;
+  email: string;
+  role: "admin" | "viewer";
+}
+
+type PartialUser = Partial&lt;User&gt;;            <span class="cm">// all props optional</span>
+type RequiredUser = Required&lt;User&gt;;           <span class="cm">// all props required</span>
+type ReadonlyUser = Readonly&lt;User&gt;;           <span class="cm">// all props readonly</span>
+type UserPreview = Pick&lt;User, "id" | "name"&gt;; <span class="cm">// only these keys</span>
+type WithoutRole = Omit&lt;User, "role"&gt;;       <span class="cm">// all but these keys</span>
+type Role = User["role"];                      <span class="cm">// indexed access → "admin" | "viewer"</span>
+type Email = Extract&lt;keyof User, "email"&gt;;    <span class="cm">// "email"</span>
+
+const patch: Partial&lt;User&gt; = { name: "New name" };  <span class="cm">// PATCH body</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">Partial&lt;T&gt;</div><div class="cheat-desc">All properties optional</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Required&lt;T&gt;</div><div class="cheat-desc">All properties required</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Readonly&lt;T&gt;</div><div class="cheat-desc">All properties readonly</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Pick&lt;T, K&gt;</div><div class="cheat-desc">Select keys K</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Omit&lt;T, K&gt;</div><div class="cheat-desc">Remove keys K</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Record&lt;K, T&gt;</div><div class="cheat-desc">Object with keys K, values T</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">keyof T</div><div class="cheat-desc">Union of property names</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">typeof value</div><div class="cheat-desc">Type of a value (in type position)</div></div>
+      </div>
+    </section>
+
+    <!-- ═══ 9. tsconfig ═══ -->
+    <section id="config" class="card sect-offset">
+      <h2><span class="section-num">09</span> tsconfig.json <span class="level level-intermediate">Intermediate</span></h2>
+
+      <p><code class="inline-code">tsconfig.json</code> tells the compiler which files to include and how strict to be.</p>
+
+      <pre><code>{
+  "compilerOptions": {
+    "target": "ES2022",          <span class="cm">// JS version to emit</span>
+    "module": "ESNext",          <span class="cm">// module system</span>
+    "moduleResolution": "bundler",
+    "strict": true,              <span class="cm">// turn on all strict checks</span>
+    "noEmit": true,              <span class="cm">// type-check only (common with Vite)</span>
+    "esModuleInterop": true,
+    "skipLibCheck": true,        <span class="cm">// skip checking .d.ts files</span>
+    "outDir": "dist",            <span class="cm">// where emitted JS goes</span>
+    "rootDir": "src"
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Strictness flags worth knowing</h3>
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">strict</div><div class="cheat-desc">Master switch for strict checks — use it</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">noImplicitAny</div><div class="cheat-desc">Errors when a type can't be inferred</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">strictNullChecks</div><div class="cheat-desc">null/undefined are not assignable to everything</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">noUnusedLocals / Parameters</div><div class="cheat-desc">Flag unused code</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">exactOptionalPropertyTypes</div><div class="cheat-desc">Optional means missing, not undefined</div></div>
+      </div>
+
+      <pre><code><span class="cm"># Check config and files</span>
+npx tsc --noEmit
+
+<span class="cm"># See the resolved config</span>
+npx tsc --showConfig</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="warn"><strong>⚠ Strict mode:</strong> Start new projects with <code class="inline-code">"strict": true</code>. For an existing JS codebase, enable it gradually file-by-file or flag-by-flag rather than in one giant change.</div>
+    </section>
+
+    <!-- ═══ 10. Async & DOM ═══ -->
+    <section id="async" class="card sect-offset">
+      <h2><span class="section-num">10</span> Async Code, fetch &amp; the DOM <span class="level level-intermediate">Intermediate</span></h2>
+
+      <h3>Typed fetch</h3>
+      <pre><code>interface User { id: number; name: string; }
+
+async function getUser(id: number): Promise&lt;User&gt; {
+  const res = await fetch(`/api/users/${id}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json() as Promise&lt;User&gt;;
+}</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="warn"><strong>⚠ <code class="inline-code">as</code> is an assertion, not validation:</strong> <code class="inline-code">as Promise&lt;User&gt;</code> tells the compiler to trust you; it does not check the response at runtime. For untrusted API data, verify with a schema library (Zod, Valibot) or write a type guard.</div>
+
+      <h3>DOM elements</h3>
+      <pre><code><span class="cm">// getElementById returns HTMLElement | null</span>
+const button = document.getElementById("save");
+button?.addEventListener("click", () =&gt; console.log("saved"));
+
+<span class="cm">// querySelector can be typed by element</span>
+const input = document.querySelector&lt;HTMLInputElement&gt;("#email");
+if (input) console.log(input.value);</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="tip"><strong>💡 Tip:</strong> TypeScript's DOM types are built in — no extra packages needed for <code class="inline-code">document</code>, <code class="inline-code">window</code>, or HTML elements.</div>
+    </section>
+
+    <!-- ═══ 11. Gotchas ═══ -->
+    <section id="gotchas" class="card sect-offset">
+      <h2><span class="section-num">11</span> Common Gotchas <span class="level level-intermediate">Intermediate</span></h2>
+
+      <ol>
+        <li><strong>Types don't exist at runtime.</strong> <code class="inline-code">as User</code> and <code class="inline-code">&lt;User&gt;data</code> are erased. Validate runtime data separately.</li>
+        <li><strong><code class="inline-code">any</code> is contagious.</strong> Once a value is <code class="inline-code">any</code>, checking stops. Prefer <code class="inline-code">unknown</code> and narrow.</li>
+        <li><strong><code class="inline-code">strictNullChecks</code></strong> matters. Without it, <code class="inline-code">null</code> is assignable everywhere and bugs slip through.</li>
+        <li><strong>Structural typing.</strong> Types are compatible by shape, not name — two interfaces with the same members are interchangeable.</li>
+        <li><strong>Enums emit runtime code.</strong> <code class="inline-code">const enum</code> is inlined; plain <code class="inline-code">enum</code> creates an object. Often a string union + <code class="inline-code">as const</code> is simpler.</li>
+        <li><strong>Generic inference can widen.</strong> If TS infers <code class="inline-code">string</code> when you wanted a literal, use <code class="inline-code">as const</code>.</li>
+        <li><strong>.d.ts files</strong> describe JavaScript libraries. If a package has no types, install <code class="inline-code">@types/&lt;package&gt;</code> when available.</li>
+      </ol>
+
+      <pre><code><span class="cm">// Literal widening: status inferred as string</span>
+let status = "ok";             <span class="cm">// string</span>
+const literal = "ok" as const; <span class="cm">// "ok"</span>
+
+<span class="cm">// Const object literals keep precise types</span>
+const ROLES = ["admin", "viewer"] as const;
+type Role = typeof ROLES[number];  <span class="cm">// "admin" | "viewer"</span>
+
+<span class="cm">// Satisfies: check a value matches a type without widening</span>
+type Config = { theme: "light" | "dark"; retries: number };
+const config = { theme: "dark", retries: 3 } satisfies Config;</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+    </section>
+
+    <!-- ═══ 12. Cheat sheet ═══ -->
+    <section id="cheatsheet" class="card sect-offset">
+      <h2><span class="section-num">12</span> Cheat Sheet <span class="level level-beginner">Beginner</span></h2>
+
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">: string</div><div class="cheat-desc">Type annotation</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">T | U</div><div class="cheat-desc">Union — either type</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">T &amp; U</div><div class="cheat-desc">Intersection — both types</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">interface / type</div><div class="cheat-desc">Name object shapes / any type</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">?</div><div class="cheat-desc">Optional property/parameter</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">readonly</div><div class="cheat-desc">Immutable property</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">T[]</div><div class="cheat-desc">Array of T</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">[T, U]</div><div class="cheat-desc">Tuple</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">&lt;T&gt;</div><div class="cheat-desc">Generic type parameter</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">unknown / never</div><div class="cheat-desc">Safe top type / bottom type</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Partial / Pick / Omit</div><div class="cheat-desc">Utility type transforms</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">tsc --noEmit</div><div class="cheat-desc">Type-check without output</div></div>
+      </div>
+
+      <div class="note"><strong>Next steps:</strong> Pair this with the <a href="JavaScriptGuide.html">JavaScript Guide</a> (language fundamentals), <a href="VSCodeGuide.html">VS Code Guide</a> (editor workflow), <a href="WebDevToolsGuide.html">Web Dev Tools</a> (Vite/npm), and <a href="HttpApisGuide.html">HTTP &amp; APIs Guide</a> (typed API calls).</div>
+    </section>
+
+    <footer class="footer-note">
+      <p>Made as a practical reference. Enable <code class="inline-code">strict</code>, let the compiler help you, and validate data at runtime.</p>
+    </footer>
+  </main>
+
+  <button type="button" id="back-top" aria-label="Back to top">↑</button>
+  <script src="assets/guide.js" defer></script>
+</body>
+</html>
