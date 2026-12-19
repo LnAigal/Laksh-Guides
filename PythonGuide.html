@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" >
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NDLH3RKL58"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NDLH3RKL58');
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" >
+  <meta name="theme-color" content="#f8fafc" id="themeColorMeta">
+<script>
+  (function(){
+    document.documentElement.classList.add('js');
+    var t = null;
+    try{ t = localStorage.getItem('theme'); }catch(e){}
+    if(t !== 'light' && t !== 'dark'){
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    var meta = document.getElementById('themeColorMeta');
+    if(meta) meta.content = t === 'dark' ? '#07080e' : '#f8fafc';
+  })();
+</script>
+  <title>Python Guide — Laksh Guides</title>
+  <meta name="description" content="Practical Python guide: syntax, data types, strings, lists, dicts, functions, loops, comprehensions, modules, pip and venv, files, errors, and common pitfalls." >
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%233776ab'/%3E%3Ctext x='12' y='16' font-size='14' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3EPy%3C/text%3E%3C/svg%3E" >
+  <link rel="preconnect" href="https://fonts.googleapis.com" >
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin >
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" >
+  <link rel="stylesheet" href="assets/guide.css">
+  <style>
+    .hero-glow{
+      position:absolute; top:-60px; right:-40px;
+      width:200px; height:200px; border-radius:50%;
+      background:radial-gradient(circle,rgba(55,118,171,0.18),transparent 70%);
+      pointer-events:none;
+    }
+    .brand-icon{
+      display:inline-block; width:18px; height:18px;
+      background:var(--text-dim);
+      mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.42 3.35-3.42h5.766s3.24.052 3.24-3.148V3.202S18.28 0 11.914 0zM8.708 1.85c.578 0 1.046.47 1.046 1.05 0 .581-.468 1.051-1.046 1.051-.579 0-1.046-.47-1.046-1.05 0-.582.467-1.051 1.046-1.051z'/%3E%3Cpath d='M12.087 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.42-3.35 3.42H9.451s-3.24-.052-3.24 3.148v5.292S5.72 24 12.086 24zm3.206-1.85c-.578 0-1.046-.47-1.046-1.05 0-.581.468-1.051 1.046-1.051.579 0 1.046.47 1.046 1.05 0 .582-.467 1.051-1.046 1.051z'/%3E%3C/svg%3E") no-repeat center;
+      -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.42 3.35-3.42h5.766s3.24.052 3.24-3.148V3.202S18.28 0 11.914 0zM8.708 1.85c.578 0 1.046.47 1.046 1.05 0 .581-.468 1.051-1.046 1.051-.579 0-1.046-.47-1.046-1.05 0-.582.467-1.051 1.046-1.051z'/%3E%3Cpath d='M12.087 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.42-3.35 3.42H9.451s-3.24-.052-3.24 3.148v5.292S5.72 24 12.086 24zm3.206-1.85c-.578 0-1.046-.47-1.046-1.05 0-.581.468-1.051 1.046-1.051.579 0 1.046.47 1.046 1.05 0 .582-.467 1.051-1.046 1.051z'/%3E%3C/svg%3E") no-repeat center;
+      mask-size:contain; -webkit-mask-size:contain;
+      vertical-align:middle; flex-shrink:0;
+    }
+    .brand-icon-accent{ background:#3776ab; }
+    .brand-icon.on-dark{ background:var(--accent-from); }
+  </style>
+</head>
+<body>
+  <div class="orb-container">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div id="overlay"></div>
+  <div id="menu-bar">
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+    <span class="menu-title"><span class="brand-icon on-dark" aria-hidden="true" style="width:16px;height:16px;"></span> Python</span>
+  </div>
+
+  <nav id="sidebar" aria-label="Guide navigation">
+    <div class="logo">
+      <span class="mark"></span> <span class="brand-icon on-dark" aria-hidden="true"></span> Python
+      <button type="button" class="theme-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+      <a href="index.html" class="home-link" title="Back to home">⌂</a>
+    </div>
+    <div class="toc" id="toc-menu">
+      <a href="#intro"><span class="tag-icon">●</span> Introduction</a>
+      <a href="#setup"><span class="tag-icon">⚙</span> Setup &amp; Running</a>
+      <a href="#basics"><span class="tag-icon">▤</span> Variables &amp; Types</a>
+      <a href="#strings"><span class="tag-icon">"</span> Strings &amp; Numbers</a>
+      <a href="#collections"><span class="tag-icon">⌗</span> Lists, Dicts, Sets, Tuples</a>
+      <a href="#control"><span class="tag-icon">◆</span> Conditions &amp; Loops</a>
+      <a href="#functions"><span class="tag-icon">ƒ</span> Functions</a>
+      <a href="#comprehensions"><span class="tag-icon">[]</span> Comprehensions</a>
+      <a href="#modules"><span class="tag-icon">📦</span> Modules, pip &amp; venv</a>
+      <a href="#files"><span class="tag-icon">📄</span> Files &amp; Errors</a>
+      <a href="#classes"><span class="tag-icon">⬡</span> Classes (Quick)</a>
+      <a href="#cheatsheet"><span class="tag-icon">✓</span> Cheat Sheet</a>
+    </div>
+    <div class="sidebar-footer">Laksh Guides</div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="hero-glow"></div>
+      <div class="breadcrumb"><a href="index.html">⌂ Home</a> / Python Guide</div>
+      <h1 class="title"><span class="brand-icon on-dark" aria-hidden="true" style="width:32px;height:32px;"></span> <span class="animated-gradient">Python Guide</span></h1>
+      <p class="subtitle"><span id="typewriter-text">Practical Python: syntax, data types, strings, collections, control flow, functions, comprehensions, modules, pip/venv, files, errors, and the patterns you’ll use every day. Every code block has a Copy button.</span><span class="typewriter-cursor"></span></p>
+      <span class="pill">Copy button on each code block &nbsp;·&nbsp; <span class="badge badge-green">● Beginner</span> <span class="badge badge-blue">● Intermediate</span></span>
+    </header>
+
+    <!-- ═══ 1. Introduction ═══ -->
+    <section id="intro" class="card sect-offset">
+      <h2><span class="section-num">01</span> Introduction — Why Python <span class="level level-beginner">Beginner</span></h2>
+
+      <p><strong>Python</strong> is a readable, general-purpose language used for scripting, web backends, automation, data work, AI/ML, and more. Its syntax is clean and indentation-based, which makes small scripts and large projects easy to follow.</p>
+
+      <pre><code><span class="cm"># hello.py</span>
+name = "Laksh"
+print(f"Hello, {name}!")</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">Readable syntax</div><div class="cheat-desc">Less boilerplate; indentation defines blocks</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Big ecosystem</div><div class="cheat-desc">Libraries for web, data, automation, testing, ML</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Great for scripting</div><div class="cheat-desc">Automate files, APIs, and repetitive tasks quickly</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Cross-platform</div><div class="cheat-desc">Runs on Linux, macOS, Windows</div></div>
+      </div>
+
+      <div class="note"><strong>Note:</strong> Python 3 is the current version. Use <code class="inline-code">python3</code> / <code class="inline-code">pip3</code> on systems where <code class="inline-code">python</code> may still mean Python 2.</div>
+    </section>
+
+    <!-- ═══ 2. Setup ═══ -->
+    <section id="setup" class="card sect-offset">
+      <h2><span class="section-num">02</span> Setup &amp; Running <span class="level level-beginner">Beginner</span></h2>
+
+      <pre><code><span class="cm"># Check version</span>
+python3 --version
+
+<span class="cm"># Run a file</span>
+python3 hello.py
+
+<span class="cm"># Interactive REPL (great for quick experiments)</span>
+python3
+&gt;&gt;&gt; 2 + 3
+5
+&gt;&gt;&gt; exit()</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>A small script</h3>
+      <pre><code><span class="cm"># greet.py</span>
+def greet(name):
+    return f"Hello, {name}!"
+
+if __name__ == "__main__":
+    print(greet("World"))</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="tip"><strong>💡 Tip:</strong> <code class="inline-code">if __name__ == "__main__":</code> means “run this only when the file is executed directly”, not when it’s imported as a module.</div>
+    </section>
+
+    <!-- ═══ 3. Basics ═══ -->
+    <section id="basics" class="card sect-offset">
+      <h2><span class="section-num">03</span> Variables &amp; Types <span class="level level-beginner">Beginner</span></h2>
+
+      <p>Python is dynamically typed: variables don’t need type declarations, but values still have types.</p>
+
+      <pre><code>name = "Laksh"          <span class="cm"># str</span>
+age = 22                <span class="cm"># int</span>
+height = 5.9            <span class="cm"># float</span>
+is_student = True       <span class="cm"># bool (capitalized)</span>
+nothing = None          <span class="cm"># NoneType</span>
+
+print(type(name))       <span class="cm"># &lt;class 'str'&gt;</span>
+print(type(age))        <span class="cm"># &lt;class 'int'&gt;</span>
+
+<span class="cm"># Multiple assignment</span>
+x, y = 10, 20
+a = b = 0</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">str</div><div class="cheat-desc">Text: <code class="inline-code">"hello"</code></div></div>
+        <div class="cheat-item"><div class="cheat-cmd">int / float</div><div class="cheat-desc">Numbers: <code class="inline-code">42</code>, <code class="inline-code">3.14</code></div></div>
+        <div class="cheat-item"><div class="cheat-cmd">bool</div><div class="cheat-desc"><code class="inline-code">True</code> / <code class="inline-code">False</code></div></div>
+        <div class="cheat-item"><div class="cheat-cmd">None</div><div class="cheat-desc">“No value” (like null)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">list / tuple</div><div class="cheat-desc">Ordered collections (mutable / immutable)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">dict / set</div><div class="cheat-desc">Key-value map / unique unordered values</div></div>
+      </div>
+
+      <div class="warn"><strong>⚠ Naming:</strong> use <code class="inline-code">snake_case</code> for variables and functions (<code class="inline-code">user_name</code>), and <code class="inline-code">PascalCase</code> for classes (<code class="inline-code">UserProfile</code>).</div>
+    </section>
+
+    <!-- ═══ 4. Strings & Numbers ═══ -->
+    <section id="strings" class="card sect-offset">
+      <h2><span class="section-num">04</span> Strings &amp; Numbers <span class="level level-beginner">Beginner</span></h2>
+
+      <pre><code>name = "Python"
+msg = 'single quotes work too'
+multi = """multi
+line string"""
+
+<span class="cm"># f-strings (preferred)</span>
+lang = "Python"
+version = 3
+print(f"I am learning {lang} {version}!")
+
+<span class="cm"># Common string methods (return new strings)</span>
+s = "  Hello, World  "
+print(s.strip())        <span class="cm"># "Hello, World"</span>
+print(s.lower())        <span class="cm"># "  hello, world  "</span>
+print(s.replace("World", "Laksh"))
+print("a,b,c".split(","))  <span class="cm"># ['a', 'b', 'c']</span>
+print("-".join(["a", "b"])) <span class="cm"># "a-b"</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Numbers</h3>
+      <pre><code>print(10 + 3)   <span class="cm"># 13</span>
+print(10 - 3)   <span class="cm"># 7</span>
+print(10 * 3)   <span class="cm"># 30</span>
+print(10 / 3)   <span class="cm"># 3.333... (float division)</span>
+print(10 // 3)  <span class="cm"># 3       (floor division)</span>
+print(10 % 3)   <span class="cm"># 1       (remainder)</span>
+print(2 ** 3)   <span class="cm"># 8       (power)</span>
+
+<span class="cm"># Conversions</span>
+n = int("42")
+f = float("3.14")
+t = str(100)</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="tip"><strong>💡 Tip:</strong> Use <code class="inline-code">/</code> for real division and <code class="inline-code">//</code> for integer (floor) division. This is a common beginner gotcha.</div>
+    </section>
+
+    <!-- ═══ 5. Collections ═══ -->
+    <section id="collections" class="card sect-offset">
+      <h2><span class="section-num">05</span> Lists, Dicts, Sets, Tuples <span class="level level-beginner">Beginner</span></h2>
+
+      <h3>Lists (ordered, mutable)</h3>
+      <pre><code>fruits = ["apple", "banana", "cherry"]
+fruits.append("mango")      <span class="cm"># add</span>
+fruits.remove("banana")     <span class="cm"># remove by value</span>
+print(fruits[0])            <span class="cm"># "apple" (0-based)</span>
+print(fruits[-1])           <span class="cm"># last item</span>
+print(fruits[1:3])          <span class="cm"># slice</span>
+print(len(fruits))          <span class="cm"># length</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Dictionaries (key → value)</h3>
+      <pre><code>user = {"name": "Laksh", "age": 22, "city": "Mangalore"}
+print(user["name"])              <span class="cm"># "Laksh"</span>
+print(user.get("email", "N/A"))  <span class="cm"># safe access with default</span>
+user["role"] = "admin"           <span class="cm"># add/update</span>
+
+for key, value in user.items():
+    print(key, value)</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Tuples &amp; sets</h3>
+      <pre><code><span class="cm"># Tuple: ordered, immutable</span>
+point = (10, 20)
+x, y = point            <span class="cm"># unpacking</span>
+
+<span class="cm"># Set: unique values, no duplicates</span>
+tags = {"python", "web", "python"}
+print(tags)             <span class="cm"># {'python', 'web'} (order not guaranteed)</span>
+print("web" in tags)    <span class="cm"># True</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">list []</div><div class="cheat-desc">Ordered, changeable, allows duplicates</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">dict {k:v}</div><div class="cheat-desc">Key-value mapping, fast lookup by key</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">tuple ()</div><div class="cheat-desc">Ordered, immutable</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">set {}</div><div class="cheat-desc">Unique values, membership tests</div></div>
+      </div>
+    </section>
+
+    <!-- ═══ 6. Control flow ═══ -->
+    <section id="control" class="card sect-offset">
+      <h2><span class="section-num">06</span> Conditions &amp; Loops <span class="level level-beginner">Beginner</span></h2>
+
+      <pre><code>age = 18
+
+if age &gt;= 18:
+    print("Adult")
+elif age &gt;= 13:
+    print("Teen")
+else:
+    print("Child")
+
+<span class="cm"># Truthy/falsy: 0, "", [], {}, None, False are falsy</span>
+name = ""
+if not name:
+    print("Name is empty")</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Loops</h3>
+      <pre><code><span class="cm"># for over a list</span>
+for fruit in ["apple", "banana", "cherry"]:
+    print(fruit)
+
+<span class="cm"># range</span>
+for i in range(3):        <span class="cm"># 0, 1, 2</span>
+    print(i)
+
+<span class="cm"># while</span>
+count = 3
+while count &gt; 0:
+    print(count)
+    count -= 1
+
+<span class="cm"># break / continue</span>
+for n in range(10):
+    if n == 3:
+        continue   <span class="cm"># skip 3</span>
+    if n == 6:
+        break      <span class="cm"># stop at 6</span>
+    print(n)</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="tip"><strong>💡 Tip:</strong> Prefer <code class="inline-code">for item in items</code> over indexing with <code class="inline-code">range(len(items))</code>. Use <code class="inline-code">enumerate(items)</code> when you need both index and value.</div>
+
+      <pre><code>names = ["Asha", "Ravi", "Laksh"]
+for i, name in enumerate(names, start=1):
+    print(i, name)</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+    </section>
+
+    <!-- ═══ 7. Functions ═══ -->
+    <section id="functions" class="card sect-offset">
+      <h2><span class="section-num">07</span> Functions <span class="level level-beginner">Beginner</span></h2>
+
+      <pre><code>def add(a, b):
+    return a + b
+
+print(add(2, 3))  <span class="cm"># 5</span>
+
+<span class="cm"># Default arguments</span>
+def greet(name, greeting="Hello"):
+    return f"{greeting}, {name}!"
+
+print(greet("Laksh"))
+print(greet("Laksh", "Hi"))
+
+<span class="cm"># Keyword arguments</span>
+def describe(name, role):
+    print(f"{name} is a {role}")
+
+describe(role="student", name="Laksh")
+
+<span class="cm"># *args and **kwargs</span>
+def total(*nums):
+    return sum(nums)
+
+def show(**info):
+    for k, v in info.items():
+        print(k, v)
+
+print(total(1, 2, 3, 4))    <span class="cm"># 10</span>
+show(name="Laksh", city="Mangalore")</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="warn"><strong>⚠ Mutable default pitfall:</strong> don’t use a mutable default like <code class="inline-code">def f(items=[])</code>. The same list is reused across calls. Use <code class="inline-code">None</code> instead:</div>
+
+      <pre><code>def add_item(item, items=None):
+    if items is None:
+        items = []
+    items.append(item)
+    return items</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+    </section>
+
+    <!-- ═══ 8. Comprehensions ═══ -->
+    <section id="comprehensions" class="card sect-offset">
+      <h2><span class="section-num">08</span> Comprehensions <span class="level level-intermediate">Intermediate</span></h2>
+
+      <p>Comprehensions build new collections from existing ones in a compact, readable way.</p>
+
+      <pre><code>nums = [1, 2, 3, 4, 5]
+
+<span class="cm"># List comprehension</span>
+squares = [n * n for n in nums]
+evens = [n for n in nums if n % 2 == 0]
+
+<span class="cm"># Dict comprehension</span>
+square_map = {n: n * n for n in nums}
+
+<span class="cm"># Set comprehension</span>
+unique_lengths = {len(w) for w in ["hi", "hey", "yo"]}
+
+print(squares)     <span class="cm"># [1, 4, 9, 16, 25]</span>
+print(evens)       <span class="cm"># [2, 4]</span>
+print(square_map)  <span class="cm"># {1: 1, 2: 4, ...}</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="tip"><strong>💡 Tip:</strong> Use comprehensions when the logic is simple. If it gets hard to read, a normal <code class="inline-code">for</code> loop is better.</div>
+    </section>
+
+    <!-- ═══ 9. Modules / pip / venv ═══ -->
+    <section id="modules" class="card sect-offset">
+      <h2><span class="section-num">09</span> Modules, pip &amp; venv <span class="level level-intermediate">Intermediate</span></h2>
+
+      <h3>Imports</h3>
+      <pre><code>import math
+from datetime import date
+from pathlib import Path
+
+print(math.sqrt(16))      <span class="cm"># 4.0</span>
+print(date.today())
+print(Path("notes.txt").exists())</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Virtual environments &amp; packages</h3>
+      <pre><code><span class="cm"># Create and activate a virtual environment (per project)</span>
+python3 -m venv .venv
+source .venv/bin/activate      <span class="cm"># macOS/Linux</span>
+<span class="cm"># .venv\Scripts\activate       # Windows</span>
+
+<span class="cm"># Install packages inside the venv</span>
+python -m pip install requests
+python -m pip freeze &gt; requirements.txt
+
+<span class="cm"># Recreate later</span>
+python -m pip install -r requirements.txt
+
+deactivate</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="warn"><strong>⚠ Use a venv per project.</strong> It keeps dependencies isolated so one project’s packages don’t break another. Prefer <code class="inline-code">python -m pip</code> to ensure you’re installing into the active interpreter.</div>
+    </section>
+
+    <!-- ═══ 10. Files & errors ═══ -->
+    <section id="files" class="card sect-offset">
+      <h2><span class="section-num">10</span> Files &amp; Errors <span class="level level-intermediate">Intermediate</span></h2>
+
+      <h3>Reading and writing files</h3>
+      <pre><code>from pathlib import Path
+
+<span class="cm"># Write text (creates/overwrites)</span>
+Path("notes.txt").write_text("Hello\nPython\n", encoding="utf-8")
+
+<span class="cm"># Read text</span>
+text = Path("notes.txt").read_text(encoding="utf-8")
+print(text)
+
+<span class="cm"># Context manager (best for larger/streamed work)</span>
+with open("notes.txt", "a", encoding="utf-8") as f:
+    f.write("Another line\n")</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Handling errors</h3>
+      <pre><code>try:
+    value = int("abc")
+except ValueError as e:
+    print("Not a number:", e)
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+else:
+    print("Parsed:", value)
+finally:
+    print("This always runs")</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="tip"><strong>💡 Tip:</strong> Catch specific exceptions, not a bare <code class="inline-code">except:</code>. A bare except can hide real bugs and even interrupt signals.</div>
+    </section>
+
+    <!-- ═══ 11. Classes ═══ -->
+    <section id="classes" class="card sect-offset">
+      <h2><span class="section-num">11</span> Classes (Quick) <span class="level level-intermediate">Intermediate</span></h2>
+
+      <pre><code>class User:
+    def __init__(self, name, role="viewer"):
+        self.name = name
+        self.role = role
+
+    def greet(self):
+        return f"Hi, I'm {self.name} ({self.role})"
+
+u = User("Laksh", "admin")
+print(u.greet())
+print(u.name)</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Dataclasses (clean data objects)</h3>
+      <pre><code>from dataclasses import dataclass
+
+@dataclass
+class Point:
+    x: int
+    y: int
+
+p = Point(10, 20)
+print(p)        <span class="cm"># Point(x=10, y=20)</span>
+print(p.x + p.y)</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="note"><strong>Note:</strong> Python’s type hints (like <code class="inline-code">x: int</code>) are optional and not enforced at runtime by default. Tools like <code class="inline-code">mypy</code> or editors use them for checking.</div>
+    </section>
+
+    <!-- ═══ 12. Cheat sheet ═══ -->
+    <section id="cheatsheet" class="card sect-offset">
+      <h2><span class="section-num">12</span> Cheat Sheet <span class="level level-beginner">Beginner</span></h2>
+
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">python3 file.py</div><div class="cheat-desc">Run a script</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">print() / len()</div><div class="cheat-desc">Output / length</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">f"{name}"</div><div class="cheat-desc">f-string formatting</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">[ ] / {k:v} / ( ) / { }</div><div class="cheat-desc">list / dict / tuple / set</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">if / elif / else</div><div class="cheat-desc">Conditionals (indentation matters)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">for / while</div><div class="cheat-desc">Loops</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">def f(x):</div><div class="cheat-desc">Define a function</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">[x for x in xs]</div><div class="cheat-desc">List comprehension</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">import / from</div><div class="cheat-desc">Use modules</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">python -m venv .venv</div><div class="cheat-desc">Create virtual env</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">python -m pip install -r requirements.txt</div><div class="cheat-desc">Install deps</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">try / except</div><div class="cheat-desc">Handle errors</div></div>
+      </div>
+
+      <div class="note"><strong>Next steps:</strong> Pair this with the <a href="LinuxGuide.html">Linux Guide</a> (terminal), <a href="HttpApisGuide.html">HTTP &amp; APIs Guide</a> (calling APIs), <a href="JsonGuide.html">JSON Guide</a> (data format), and <a href="VSCodeGuide.html">VS Code Guide</a> (editor setup).</div>
+    </section>
+
+    <footer class="footer-note">
+      <p>Made as a practical reference. Run small examples, read errors carefully, and keep projects in virtual environments.</p>
+    </footer>
+  </main>
+
+  <button type="button" id="back-top" aria-label="Back to top">↑</button>
+  <script src="assets/guide.js" defer></script>
+</body>
+</html>
