@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" >
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NDLH3RKL58"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NDLH3RKL58');
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" >
+  <meta name="theme-color" content="#f8fafc" id="themeColorMeta">
+<script>
+  (function(){
+    document.documentElement.classList.add('js');
+    var t = null;
+    try{ t = localStorage.getItem('theme'); }catch(e){}
+    if(t !== 'light' && t !== 'dark'){
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    var meta = document.getElementById('themeColorMeta');
+    if(meta) meta.content = t === 'dark' ? '#07080e' : '#f8fafc';
+  })();
+</script>
+  <title>Regex Guide — Laksh Guides</title>
+  <meta name="description" content="Practical regular expressions guide: anchors, character classes, quantifiers, groups, lookarounds, flags, and real recipes for JavaScript and Python." >
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%23e11d48'/%3E%3Ctext x='12' y='16' font-size='12' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3E.*%3C/text%3E%3C/svg%3E" >
+  <link rel="preconnect" href="https://fonts.googleapis.com" >
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin >
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" >
+  <link rel="stylesheet" href="assets/guide.css">
+  <style>
+    .hero-glow{
+      position:absolute; top:-60px; right:-40px;
+      width:200px; height:200px; border-radius:50%;
+      background:radial-gradient(circle,rgba(225,29,72,0.16),transparent 70%);
+      pointer-events:none;
+    }
+    .brand-icon{
+      display:inline-block; width:18px; height:18px;
+      background:var(--text-dim);
+      mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7' cy='17' r='1.5' fill='black' stroke='none'/%3E%3Cpath d='M16 3l-2 6M18 6l-6 2M13 3l4 6M12 6h8'/%3E%3Cpath d='M6 7l3 5-3 0z' fill='none'/%3E%3C/svg%3E") no-repeat center;
+      -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7' cy='17' r='1.5' fill='black' stroke='none'/%3E%3Cpath d='M16 3l-2 6M18 6l-6 2M13 3l4 6M12 6h8'/%3E%3Cpath d='M6 7l3 5-3 0z' fill='none'/%3E%3C/svg%3E") no-repeat center;
+      mask-size:contain; -webkit-mask-size:contain;
+      vertical-align:middle; flex-shrink:0;
+    }
+    .brand-icon.on-dark{ background:var(--accent-from); }
+  </style>
+</head>
+<body>
+  <div class="orb-container">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div id="overlay"></div>
+  <div id="menu-bar">
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+    <span class="menu-title"><span class="brand-icon on-dark" aria-hidden="true" style="width:16px;height:16px;"></span> Regex</span>
+  </div>
+
+  <nav id="sidebar" aria-label="Guide navigation">
+    <div class="logo">
+      <span class="mark"></span> <span class="brand-icon on-dark" aria-hidden="true"></span> Regex
+      <button type="button" class="theme-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+      <a href="index.html" class="home-link" title="Back to home">⌂</a>
+    </div>
+    <div class="toc" id="toc-menu">
+      <a href="#intro"><span class="tag-icon">●</span> Introduction</a>
+      <a href="#basics"><span class="tag-icon">▤</span> Basics &amp; Matching</a>
+      <a href="#anchors"><span class="tag-icon">⚓</span> Anchors</a>
+      <a href="#classes"><span class="tag-icon">⌗</span> Character Classes</a>
+      <a href="#quantifiers"><span class="tag-icon">+</span> Quantifiers</a>
+      <a href="#groups"><span class="tag-icon">()</span> Groups &amp; Captures</a>
+      <a href="#lookarounds"><span class="tag-icon">?</span> Lookarounds</a>
+      <a href="#flags"><span class="tag-icon">⚑</span> Flags</a>
+      <a href="#javascript"><span class="tag-icon">JS</span> Regex in JavaScript</a>
+      <a href="#python"><span class="tag-icon">Py</span> Regex in Python</a>
+      <a href="#recipes"><span class="tag-icon">★</span> Common Recipes</a>
+      <a href="#gotchas"><span class="tag-icon">⚠</span> Gotchas</a>
+      <a href="#cheatsheet"><span class="tag-icon">✓</span> Cheat Sheet</a>
+    </div>
+    <div class="sidebar-footer">Laksh Guides</div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="hero-glow"></div>
+      <div class="breadcrumb"><a href="index.html">⌂ Home</a> / Regex Guide</div>
+      <h1 class="title"><span class="brand-icon on-dark" aria-hidden="true" style="width:32px;height:32px;"></span> <span class="animated-gradient">Regex Guide</span></h1>
+      <p class="subtitle"><span id="typewriter-text">Regular expressions: match, search, and extract text with patterns. Anchors, classes, quantifiers, groups, lookarounds, flags, and practical recipes for JavaScript and Python. Every code block has a Copy button.</span><span class="typewriter-cursor"></span></p>
+      <span class="pill">Copy button on each code block &nbsp;·&nbsp; <span class="badge badge-green">● Beginner</span> <span class="badge badge-blue">● Intermediate</span></span>
+    </header>
+
+    <!-- ═══ 1. Introduction ═══ -->
+    <section id="intro" class="card sect-offset">
+      <h2><span class="section-num">01</span> Introduction — What Regex Is <span class="level level-beginner">Beginner</span></h2>
+
+      <p>A <strong>regular expression</strong> (regex) is a pattern for matching text. You use it to test whether text matches, find matches, extract parts, or replace them.</p>
+
+      <pre><code><span class="cm"># Pattern idea</span>
+cat          <span class="cm"># matches the literal text "cat"</span>
+\d+          <span class="cm"># matches one or more digits</span>
+^\w+@\w+\.\w+$  <span class="cm"># rough email shape (not a full validator)</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">Test</div><div class="cheat-desc">Does this string match the pattern?</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Search / Find</div><div class="cheat-desc">Where does the pattern appear?</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Extract</div><div class="cheat-desc">Pull out groups like dates, IDs, names</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">Replace</div><div class="cheat-desc">Rewrite matched text with a new value</div></div>
+      </div>
+
+      <div class="warn"><strong>⚠ Keep regexes readable.</strong> A regex is great for small, well-defined patterns. For complex parsing (HTML, full email RFC validation, programming languages), use a proper parser.</div>
+    </section>
+
+    <!-- ═══ 2. Basics ═══ -->
+    <section id="basics" class="card sect-offset">
+      <h2><span class="section-num">02</span> Basics &amp; Matching <span class="level level-beginner">Beginner</span></h2>
+
+      <pre><code><span class="cm">Literal characters match themselves</span>
+hello        <span class="cm"># matches "hello"</span>
+
+<span class="cm">Special characters (metacharacters) have meaning</span>
+.  ^  $  *  +  ?  (  )  [  ]  {  }  |  \
+
+<span class="cm">Escape a special character with \</span>
+\.           <span class="cm"># a literal dot</span>
+\?           <span class="cm"># a literal question mark</span>
+\\           <span class="cm"># a literal backslash</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>The dot</h3>
+      <pre><code>h.t          <span class="cm"># matches "hat", "hot", "h9t" (any one char except line break)</span>
+h\.t         <span class="cm"># matches only "h.t"</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="note"><strong>Note:</strong> Regex flavor matters slightly (JavaScript, Python, PCRE, grep). The core ideas below are the same everywhere; this guide calls out JS/Python usage.</div>
+    </section>
+
+    <!-- ═══ 3. Anchors ═══ -->
+    <section id="anchors" class="card sect-offset">
+      <h2><span class="section-num">03</span> Anchors <span class="level level-beginner">Beginner</span></h2>
+
+      <p>Anchors don't match characters — they match <em>positions</em>.</p>
+
+      <pre><code>^hello       <span class="cm"># "hello" at the start of the string/line</span>
+world$       <span class="cm"># "world" at the end</span>
+^hello$      <span class="cm"># the whole string is exactly "hello"</span>
+
+\bcat\b      <span class="cm"># "cat" as a whole word (boundary)</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">^</div><div class="cheat-desc">Start of string (or line with <code class="inline-code">m</code> flag)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">$</div><div class="cheat-desc">End of string (or line with <code class="inline-code">m</code> flag)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">\b</div><div class="cheat-desc">Word boundary</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">\B</div><div class="cheat-desc">Not a word boundary</div></div>
+      </div>
+
+      <div class="tip"><strong>💡 Tip:</strong> Use <code class="inline-code">^...$</code> when you want to validate the <em>entire</em> input, not just find a match somewhere inside it.</div>
+    </section>
+
+    <!-- ═══ 4. Character classes ═══ -->
+    <section id="classes" class="card sect-offset">
+      <h2><span class="section-num">04</span> Character Classes <span class="level level-beginner">Beginner</span></h2>
+
+      <pre><code>[abc]        <span class="cm"># one of: a, b, or c</span>
+[a-z]        <span class="cm"># any lowercase letter</span>
+[A-Z]        <span class="cm"># any uppercase letter</span>
+[0-9]        <span class="cm"># any digit</span>
+[a-zA-Z0-9]  <span class="cm"># alphanumeric</span>
+[^0-9]       <span class="cm"># NOT a digit (^ inside [] means negation)</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Built-in shortcuts</h3>
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">\d</div><div class="cheat-desc">Digit: <code class="inline-code">[0-9]</code></div></div>
+        <div class="cheat-item"><div class="cheat-cmd">\D</div><div class="cheat-desc">Non-digit</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">\w</div><div class="cheat-desc">Word char: letter, digit, underscore</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">\W</div><div class="cheat-desc">Non-word char</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">\s</div><div class="cheat-desc">Whitespace (space, tab, newline)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">\S</div><div class="cheat-desc">Non-whitespace</div></div>
+      </div>
+
+      <pre><code>\d\d\d\d     <span class="cm"># four digits, e.g. "2026"</span>
+[\w.-]+      <span class="cm"># one or more word chars, dots, or hyphens</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+    </section>
+
+    <!-- ═══ 5. Quantifiers ═══ -->
+    <section id="quantifiers" class="card sect-offset">
+      <h2><span class="section-num">05</span> Quantifiers <span class="level level-beginner">Beginner</span></h2>
+
+      <p>Quantifiers say how many times the previous token can repeat.</p>
+
+      <pre><code>a*           <span class="cm"># 0 or more "a"</span>
+a+           <span class="cm"># 1 or more "a"</span>
+a?           <span class="cm"># 0 or 1 "a" (optional)</span>
+a{3}         <span class="cm"># exactly 3</span>
+a{2,4}       <span class="cm"># 2 to 4</span>
+a{2,}        <span class="cm"># 2 or more</span>
+
+\d{4}-\d{2}-\d{2}   <span class="cm"># date shape like 2026-12-20</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Greedy vs lazy</h3>
+      <pre><code><span class="cm"># Greedy (default): match as much as possible</span>
+".+"         <span class="cm"># in: "a" and "b"  → matches "a" and "b"</span>
+
+<span class="cm"># Lazy: add ? after the quantifier to match as little as possible</span>
+".+?"        <span class="cm"># matches "a" then "b" separately</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="tip"><strong>💡 Tip:</strong> When a regex "eats too much", the fix is often making a quantifier lazy (<code class="inline-code">+?</code>, <code class="inline-code">*?</code>) or using a more specific character class.</div>
+    </section>
+
+    <!-- ═══ 6. Groups ═══ -->
+    <section id="groups" class="card sect-offset">
+      <h2><span class="section-num">06</span> Groups &amp; Captures <span class="level level-intermediate">Intermediate</span></h2>
+
+      <pre><code>(abc)        <span class="cm"># capturing group</span>
+(?:abc)      <span class="cm"># non-capturing group (groups without saving)</span>
+a|b          <span class="cm"># alternation: a OR b</span>
+(cat|dog)    <span class="cm"># match "cat" or "dog"</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Named groups</h3>
+      <pre><code><span class="cm"># Named capture (JS / Python)</span>
+(?&lt;year&gt;\d{4})-(?&lt;month&gt;\d{2})-(?&lt;day&gt;\d{2})
+
+<span class="cm"># Match "2026-12-20" → groups: year=2026, month=12, day=20</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Backreferences</h3>
+      <pre><code><span class="cm"># Match repeated word</span>
+\b(\w+)\s+\1\b    <span class="cm"># matches "the the", "is is"</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="note"><strong>Note:</strong> Use non-capturing groups <code class="inline-code">(?:...)</code> when you only need grouping/alternation, not extraction. It keeps match results cleaner.</div>
+    </section>
+
+    <!-- ═══ 7. Lookarounds ═══ -->
+    <section id="lookarounds" class="card sect-offset">
+      <h2><span class="section-num">07</span> Lookarounds <span class="level level-intermediate">Intermediate</span></h2>
+
+      <p>Lookarounds assert what comes before/after without consuming it.</p>
+
+      <pre><code>foo(?=bar)     <span class="cm"># "foo" only if followed by "bar"   (positive lookahead)</span>
+foo(?!bar)     <span class="cm"># "foo" only if NOT followed by "bar" (negative lookahead)</span>
+(?&lt;=Rs\.)\d+   <span class="cm"># digits preceded by "Rs."           (positive lookbehind)</span>
+(?&lt;!Rs\.)\d+   <span class="cm"># digits NOT preceded by "Rs."       (negative lookbehind)</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">(?=...)</div><div class="cheat-desc">Positive lookahead</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">(?!...)</div><div class="cheat-desc">Negative lookahead</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">(?&lt;=...)</div><div class="cheat-desc">Positive lookbehind</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">(?&lt;!...)</div><div class="cheat-desc">Negative lookbehind</div></div>
+      </div>
+
+      <div class="warn"><strong>⚠ Support:</strong> Lookbehind is supported in modern JavaScript engines and Python, but not in some older environments/tools. Test in your target runtime.</div>
+    </section>
+
+    <!-- ═══ 8. Flags ═══ -->
+    <section id="flags" class="card sect-offset">
+      <h2><span class="section-num">08</span> Flags <span class="level level-beginner">Beginner</span></h2>
+
+      <p>Flags change how the pattern is applied.</p>
+
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">g</div><div class="cheat-desc">Global — find all matches (JS)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">i</div><div class="cheat-desc">Case-insensitive</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">m</div><div class="cheat-desc">Multiline — <code class="inline-code">^</code>/<code class="inline-code">$</code> match line boundaries</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">s</div><div class="cheat-desc">Dotall — <code class="inline-code">.</code> also matches newlines</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">u</div><div class="cheat-desc">Unicode mode (JS)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">y</div><div class="cheat-desc">Sticky — match at lastIndex only (JS)</div></div>
+      </div>
+
+      <pre><code><span class="cm">// JavaScript flags</span>
+/hello/i      <span class="cm"># matches "hello", "HELLO", "Hello"</span>
+/\d+/g        <span class="cm"># find every number</span>
+/^#/m         <span class="cm"># lines starting with #</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+    </section>
+
+    <!-- ═══ 9. JavaScript ═══ -->
+    <section id="javascript" class="card sect-offset">
+      <h2><span class="section-num">09</span> Regex in JavaScript <span class="level level-intermediate">Intermediate</span></h2>
+
+      <pre><code>const text = "Order 42 ships on 2026-12-20";
+
+<span class="cm">// test: boolean</span>
+/\d+/.test(text);                 <span class="cm">// true</span>
+
+<span class="cm">// match: first match (or all with /g)</span>
+text.match(/\d+/);                <span class="cm">// ["42", ...]</span>
+text.match(/\d+/g);               <span class="cm">// ["42", "2026", "12", "20"]</span>
+
+<span class="cm">// replace</span>
+text.replace(/\d+/, "#");         <span class="cm">// replace first</span>
+text.replace(/\d+/g, "#");        <span class="cm">// replace all</span>
+text.replaceAll("2026", "2027");  <span class="cm">// literal string replace-all</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>Capture groups in JS</h3>
+      <pre><code>const m = "2026-12-20".match(/(?&lt;year&gt;\d{4})-(?&lt;month&gt;\d{2})-(?&lt;day&gt;\d{2})/);
+console.log(m.groups.year);   <span class="cm">// "2026"</span>
+console.log(m.groups.month);  <span class="cm">// "12"</span>
+
+<span class="cm">// Safe iteration over all matches</span>
+const s = "a1 b2 c3";
+for (const hit of s.matchAll(/([a-z])(\d)/g)) {
+  console.log(hit[1], hit[2]); <span class="cm">// a 1, b 2, c 3</span>
+}</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="tip"><strong>💡 Tip:</strong> Prefer <code class="inline-code">matchAll</code> (with a <code class="inline-code">g</code> regex) when you need capture groups for every match.</div>
+    </section>
+
+    <!-- ═══ 10. Python ═══ -->
+    <section id="python" class="card sect-offset">
+      <h2><span class="section-num">10</span> Regex in Python <span class="level level-intermediate">Intermediate</span></h2>
+
+      <pre><code>import re
+
+text = "Order 42 ships on 2026-12-20"
+
+<span class="cm"># search: first match anywhere</span>
+m = re.search(r"\d+", text)
+if m:
+    print(m.group())          <span class="cm"># 42</span>
+
+<span class="cm"># findall: all matches (strings or tuples)</span>
+print(re.findall(r"\d+", text))  <span class="cm"># ['42', '2026', '12', '20']</span>
+
+<span class="cm"># sub: replace</span>
+print(re.sub(r"\d+", "#", text))
+
+<span class="cm"># compile for reuse</span>
+date_re = re.compile(r"(?P&lt;year&gt;\d{4})-(?P&lt;month&gt;\d{2})-(?P&lt;day&gt;\d{2})")
+m = date_re.search(text)
+print(m.group("year"))        <span class="cm"># 2026</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <div class="note"><strong>Note:</strong> Use raw strings (<code class="inline-code">r"..."</code>) for Python regex patterns so backslashes aren’t eaten by Python’s string parser.</div>
+    </section>
+
+    <!-- ═══ 11. Recipes ═══ -->
+    <section id="recipes" class="card sect-offset">
+      <h2><span class="section-num">11</span> Common Recipes <span class="level level-intermediate">Intermediate</span></h2>
+
+      <div class="warn"><strong>⚠ Validation reality:</strong> "Perfect" regexes for emails/URLs/HTML are notoriously tricky. Use these as practical filters, then validate properly (e.g., send a confirmation email, parse URLs with the URL parser).</div>
+
+      <pre><code><span class="cm"># Trim extra spaces (JS)</span>
+"  hello   world  ".trim().replace(/\s+/g, " ");  <span class="cm">// "hello world"</span>
+
+<span class="cm"># Only digits (whole string)</span>
+^\d+$
+
+<span class="cm"># Simple username: letters, numbers, underscore, 3-16 chars</span>
+^[a-zA-Z0-9_]{3,16}$
+
+<span class="cm"># Hex color (#fff or #ffffff)</span>
+^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$
+
+<span class="cm"># Date shape YYYY-MM-DD (format only, not calendar-valid)</span>
+^\d{4}-\d{2}-\d{2}$
+
+<span class="cm"># Extract all hashtags (JS)</span>
+"Love #regex and #python".match(/#[\w]+/g);  <span class="cm">// ["#regex", "#python"]</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+
+      <h3>A safer email check (pragmatic)</h3>
+      <pre><code><span class="cm"># Pragmatic, not RFC-complete</span>
+^[^\s@]+@[^\s@]+\.[^\s@]+$</code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+    </section>
+
+    <!-- ═══ 12. Gotchas ═══ -->
+    <section id="gotchas" class="card sect-offset">
+      <h2><span class="section-num">12</span> Gotchas <span class="level level-intermediate">Intermediate</span></h2>
+
+      <ol>
+        <li><strong>Forgetting anchors.</strong> <code class="inline-code">\d+</code> matches "123" inside "abc123xyz". Use <code class="inline-code">^\d+$</code> for full-string validation.</li>
+        <li><strong>Greedy matching.</strong> <code class="inline-code">.*</code> can swallow too much; use <code class="inline-code">.*?</code> or a tighter class.</li>
+        <li><strong>Escaping.</strong> In JS regex literals write <code class="inline-code">/\./</code>; in strings write <code class="inline-code">"\\."</code>. In Python prefer raw strings: <code class="inline-code">r"\."</code>.</li>
+        <li><strong>Global flag state (JS).</strong> A <code class="inline-code">/g</code> regex keeps <code class="inline-code">lastIndex</code>; reusing it with <code class="inline-code">test()</code> can give surprising alternating results.</li>
+        <li><strong>Catastrophic backtracking.</strong> Nested ambiguous quantifiers like <code class="inline-code">(a+)+$</code> can hang on bad input. Keep patterns specific.</li>
+        <li><strong>Regex is not a parser.</strong> Don’t parse HTML/XML with regex; use a DOM/HTML parser.</li>
+      </ol>
+
+      <pre><code><span class="cm">// JS lastIndex gotcha</span>
+const re = /foo/g;
+re.test("foo"); <span class="cm">// true</span>
+re.test("foo"); <span class="cm">// false (lastIndex moved past match)</span>
+re.test("foo"); <span class="cm">// true</span></code><button type="button" class="copy-tip" aria-label="Copy code to clipboard">Copy</button></pre>
+    </section>
+
+    <!-- ═══ 13. Cheat sheet ═══ -->
+    <section id="cheatsheet" class="card sect-offset">
+      <h2><span class="section-num">13</span> Cheat Sheet <span class="level level-beginner">Beginner</span></h2>
+
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cheat-cmd">.</div><div class="cheat-desc">Any char (except newline)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">^ / $</div><div class="cheat-desc">Start / end anchor</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">\d \w \s</div><div class="cheat-desc">Digit / word / whitespace</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">[abc] / [^abc]</div><div class="cheat-desc">One of / not one of</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">* + ?</div><div class="cheat-desc">0+ / 1+ / 0-1</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">{m,n}</div><div class="cheat-desc">Between m and n</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">( ... )</div><div class="cheat-desc">Capture group</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">(?: ... )</div><div class="cheat-desc">Non-capturing group</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">a|b</div><div class="cheat-desc">Alternation</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">(?= ) (?! )</div><div class="cheat-desc">Lookahead (pos/neg)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">(?&lt;= ) (?&lt;! )</div><div class="cheat-desc">Lookbehind (pos/neg)</div></div>
+        <div class="cheat-item"><div class="cheat-cmd">/pattern/gim</div><div class="cheat-desc">Flags: global/ignore/multiline</div></div>
+      </div>
+
+      <div class="note"><strong>Next steps:</strong> Practice with the <a href="JavaScriptGuide.html">JavaScript Guide</a> and <a href="PythonGuide.html">Python Guide</a> to use regex in real code, and see <a href="LinuxGuide.html">Linux Guide</a> for <code class="inline-code">grep</code>.</div>
+    </section>
+
+    <footer class="footer-note">
+      <p>Made as a practical reference. Start simple, test with real inputs, and avoid clever regexes you can’t read later.</p>
+    </footer>
+  </main>
+
+  <button type="button" id="back-top" aria-label="Back to top">↑</button>
+  <script src="assets/guide.js" defer></script>
+</body>
+</html>
