@@ -1,6 +1,5 @@
-
     // ═════════════════════════════════════════════
-    // 1. SIDEBAR TOGGLE (Mobile)
+    // 1. FLOATING TOC / DRAWER TOGGLE (< 1240px)
     // ═════════════════════════════════════════════
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('overlay');
@@ -26,7 +25,7 @@
 
     function syncSidebarInert() {
       if (!sidebar) return;
-      sidebar.toggleAttribute('inert', window.innerWidth <= 900 && !sidebar.classList.contains('active'));
+      sidebar.toggleAttribute('inert', window.innerWidth <= 1239 && !sidebar.classList.contains('active'));
     }
     syncSidebarInert();
     window.addEventListener('resize', syncSidebarInert);
@@ -44,7 +43,6 @@
     document.querySelectorAll('.toc a').forEach(a => {
       a.addEventListener('click', () => setMenu(false));
     });
-    // keep Tab inside the sidebar while it is open
     if (sidebar) sidebar.addEventListener('keydown', (e) => {
       if (e.key !== 'Tab' || !sidebar.classList.contains('active')) return;
       const items = [...sidebar.querySelectorAll('a[href], button:not([disabled])')]
@@ -78,34 +76,7 @@
     });
 
     // ═════════════════════════════════════════════
-    // 3. TYPEWRITER
-    // ═════════════════════════════════════════════
-    (function typewriter() {
-      const el = document.getElementById('typewriter-text');
-      if (!el) return;
-      const text = el.textContent.trim();
-      const cursor = el.parentElement.querySelector('.typewriter-cursor');
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        if (cursor) cursor.style.display = 'none';
-        return;
-      }
-      el.textContent = '';
-      let i = 0;
-      function tick() {
-        if (i < text.length) {
-          el.textContent += text.charAt(i);
-          i++;
-          const delay = text.charAt(i - 1) === '.' || text.charAt(i - 1) === ',' ? 60 : 20;
-          setTimeout(tick, delay);
-        } else if (cursor) {
-          cursor.style.display = 'none';
-        }
-      }
-      setTimeout(tick, 800);
-    })();
-
-    // ═════════════════════════════════════════════
-    // 4. TOC ACTIVE HIGHLIGHT
+    // 3. TOC ACTIVE HIGHLIGHT
     // ═════════════════════════════════════════════
     const sections = [];
     document.querySelectorAll('.toc a').forEach(a => {
@@ -136,7 +107,7 @@
     highlightTOC();
 
     // ═════════════════════════════════════════════
-    // 5. BACK TO TOP
+    // 4. BACK TO TOP
     // ═════════════════════════════════════════════
     const backTop = document.getElementById('back-top');
     if (backTop) {
@@ -153,69 +124,7 @@
     }
 
     // ═════════════════════════════════════════════
-    // 6. SCROLL REVEAL
-    // ═════════════════════════════════════════════
-    (function scrollReveal() {
-      const cards = document.querySelectorAll('.card');
-      if (!cards.length || !('IntersectionObserver' in window)) {
-        cards.forEach(c => c.classList.add('visible'));
-        return;
-      }
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-      cards.forEach(card => observer.observe(card));
-    })();
-
-    // ═════════════════════════════════════════════
-    // 7. 3D TILT
-    // ═════════════════════════════════════════════
-    (function tiltEffect() {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const cards = document.querySelectorAll('.card');
-      cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          const centerX = rect.width / 2;
-          const centerY = rect.height / 2;
-          const rotateX = ((y - centerY) / centerY) * -2;
-          const rotateY = ((x - centerX) / centerX) * 2;
-          card.style.transform =
-            `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = '';
-        });
-      });
-    })();
-
-    // ═════════════════════════════════════════════
-    // 8. PARALLAX ORBS
-    // ═════════════════════════════════════════════
-    (function parallaxOrbs() {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const orbs = document.querySelectorAll('.orb');
-      if (!orbs.length) return;
-      document.addEventListener('mousemove', (e) => {
-        const x = (e.clientX / window.innerWidth - 0.5) * 2;
-        const y = (e.clientY / window.innerHeight - 0.5) * 2;
-        orbs.forEach((orb, i) => {
-          const speed = 2 + i;
-          orb.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
-        });
-      }, { passive: true });
-    })();
-
-
-    // ═════════════════════════════════════════════
-    // 9. READING PROGRESS
+    // 5. READING PROGRESS
     // ═════════════════════════════════════════════
     (function readingProgress() {
       const bar = document.createElement('div');
@@ -238,7 +147,7 @@
     })();
 
     // ═════════════════════════════════════════════
-    // 10. QUICK TOPIC FILTER (press / to focus)
+    // 6. QUICK TOPIC FILTER (press / to focus)
     // ═════════════════════════════════════════════
     (function tocFilter() {
       const toc = document.getElementById('toc-menu');
@@ -280,62 +189,69 @@
       document.addEventListener('keydown', e => {
         if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
         const tag = e.target && e.target.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target.isContentEditable) return;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
         e.preventDefault();
+        if (window.innerWidth <= 1239 && sidebar && !sidebar.classList.contains('active')) {
+          setMenu(true);
+        }
         input.focus();
       });
     })();
 
     // ═════════════════════════════════════════════
-    // 11. OPTIONAL CONFETTI ON COPY (GitHub + Linux)
+    // 7. CLEAN BREADCRUMB & MOBILE BAR ACTIONS + THEME TOGGLE
     // ═════════════════════════════════════════════
-    (function confettiOnCopy() {
-      if (document.body.dataset.confetti !== 'true') return;
-      document.querySelectorAll('pre').forEach(pre => {
-        const btn = pre.querySelector('.copy-tip');
-        if (!btn || btn.dataset.confettiBound) return;
-        btn.dataset.confettiBound = 'true';
-        btn.addEventListener('click', () => {
-          setTimeout(() => {
-            if (!btn.classList.contains('copied')) return;
-            const rect = btn.getBoundingClientRect();
-            const container = document.createElement('div');
-            container.className = 'confetti-container';
-            container.style.left = (rect.left + rect.width / 2) + 'px';
-            container.style.top = (rect.top + rect.height / 2) + 'px';
-            const colors = ['#6366f1', '#8b5cf6', '#a855f7', '#06b6d4', '#10b981', '#f59e0b', '#f43f5e'];
-            for (let i = 0; i < 12; i++) {
-              const c = document.createElement('div');
-              c.className = 'confetti';
-              c.style.background = colors[Math.floor(Math.random() * colors.length)];
-              c.style.width = (4 + Math.random() * 4) + 'px';
-              c.style.height = (4 + Math.random() * 4) + 'px';
-              c.style.animationDuration = (0.5 + Math.random() * 0.6) + 's';
-              c.style.transform = `translate(${(Math.random() - 0.5) * 40}px, ${(Math.random() - 0.5) * 20}px)`;
-              container.appendChild(c);
-            }
-            document.body.appendChild(container);
-            setTimeout(() => container.remove(), 1200);
-          }, 60);
-        });
-      });
+    (function cleanBreadcrumb() {
+      const link = document.querySelector('.breadcrumb a');
+      if (link && link.textContent.includes('⌂')) {
+        link.textContent = link.textContent.replace(/⌂\s*/g, '').trim();
+      }
     })();
 
-(function themeToggle(){
+    (function themeToggle(){
       const html = document.documentElement;
       const btn = document.getElementById('themeToggle');
-      if(!btn) return;
+      const menuBar = document.getElementById('menu-bar');
+      let mobileThemeBtn = null;
+
+      if (menuBar && !menuBar.querySelector('.menu-actions')) {
+        const actions = document.createElement('div');
+        actions.className = 'menu-actions';
+        const homeBtn = document.createElement('a');
+        homeBtn.href = 'index.html';
+        homeBtn.className = 'menu-action-btn menu-home-btn';
+        homeBtn.setAttribute('aria-label', 'Back to all guides');
+        homeBtn.title = 'All Guides';
+
+        mobileThemeBtn = document.createElement('button');
+        mobileThemeBtn.type = 'button';
+        mobileThemeBtn.className = 'menu-action-btn';
+        mobileThemeBtn.setAttribute('aria-label', 'Toggle theme');
+        mobileThemeBtn.title = 'Toggle theme';
+        const icon = document.createElement('span');
+        icon.className = 'theme-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        mobileThemeBtn.appendChild(icon);
+
+        actions.append(homeBtn, mobileThemeBtn);
+        menuBar.appendChild(actions);
+      }
+
       const sys = () => window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       const themeColor = document.getElementById('themeColorMeta');
-      const themeColors = { light: '#f8fafc', dark: '#07080e' };
+      const themeColors = { light: '#f3f2ee', dark: '#171614' };
       const apply = t => {
-        html.setAttribute('data-theme', t); btn.classList.toggle('is-light', t === 'light');
-        if (themeColor) themeColor.content = themeColors[t] || themeColors.dark;
+        html.setAttribute('data-theme', t);
+        if (btn) btn.classList.toggle('is-light', t === 'light');
+        if (mobileThemeBtn) mobileThemeBtn.classList.toggle('is-light', t === 'light');
+        if (themeColor) themeColor.content = themeColors[t] || themeColors.light;
       };
       apply(html.getAttribute('data-theme') || sys());
-      btn.addEventListener('click', () => {
+      const toggle = () => {
         const next = (html.getAttribute('data-theme') || sys()) === 'light' ? 'dark' : 'light';
         apply(next);
         try{ localStorage.setItem('theme', next); }catch(e){}
-      });
+      };
+      if (btn) btn.addEventListener('click', toggle);
+      if (mobileThemeBtn) mobileThemeBtn.addEventListener('click', toggle);
     })();

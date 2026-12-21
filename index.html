@@ -10,10 +10,10 @@
   gtag('config', 'G-NDLH3RKL58');
 </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f1f5f9" id="themeColorMeta">
+  <meta name="theme-color" content="#f3f2ee" id="themeColorMeta">
   <title>Laksh Guides</title>
-  <meta name="description" content="Quick, clear references for coding, tools, and academics — built for practical workflows. Git, Linux, VS Code, HTML &amp; CSS, JavaScript, Markdown, JSON, Web Dev Tools, and Security Basics guides.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236366f1'/%3E%3Ctext x='16' y='23' font-family='Inter,sans-serif' font-size='18' font-weight='800' text-anchor='middle' fill='white'%3EL%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Quick, clear references for coding, tools, and academics — built for practical workflows. Git, Linux, VS Code, HTML &amp; CSS, JavaScript, TypeScript, Python, Markdown, JSON, HTTP &amp; APIs, Web Dev Tools, Regex, and Security Basics guides.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f39200'/%3E%3Ctext x='16' y='23' font-family='Inter,sans-serif' font-size='18' font-weight='800' text-anchor='middle' fill='white'%3EL%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com" >
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin >
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" >
@@ -27,10 +27,10 @@
       }
       document.documentElement.setAttribute('data-theme', t);
       var meta = document.getElementById('themeColorMeta');
-      if(meta) meta.content = t === 'dark' ? '#0f111a' : '#f1f5f9';
+      if(meta) meta.content = t === 'dark' ? '#171614' : '#f3f2ee';
     })();
   </script>
-  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/home.css?v=2">
 </head>
 <body>
   <a href="#guideGrid" class="skip-link">Skip to guides</a>
@@ -41,192 +41,220 @@
       <div class="drawer-logo"><span class="dot"></span> Laksh Guides</div>
       <button type="button" id="drawerClose" aria-label="Close menu" style="background:none;border:none;color:var(--text-muted);font-size:1.2rem;cursor:pointer;padding:4px 6px;border-radius:6px;">✕</button>
     </div>
-    <a href="GithubGuide.html"><span class="icon-svg github accent" aria-hidden="true"></span> Git &amp; GitHub</a>
-    <a href="LinuxGuide.html"><span class="icon-svg linux accent" aria-hidden="true"></span> Linux Guide</a>
-    <a href="VSCodeGuide.html"><span class="icon-svg vscode accent" aria-hidden="true"></span> VS Code Guide</a>
-      <a href="HtmlCssGuide.html"><span class="icon-svg htmlcss accent" aria-hidden="true"></span> HTML &amp; CSS</a>
-      <a href="JavaScriptGuide.html"><span class="icon-svg javascript accent" aria-hidden="true"></span> JavaScript Guide</a>
-      <a href="TypeScriptGuide.html"><span class="icon-svg typescript accent" aria-hidden="true"></span> TypeScript Guide</a>
-      <a href="PythonGuide.html"><span class="icon-svg python accent" aria-hidden="true"></span> Python Guide</a>
-      <a href="MarkdownGuide.html"><span class="icon-svg markdown accent" aria-hidden="true"></span> Markdown Guide</a>
-      <a href="JsonGuide.html"><span class="icon-svg json accent" aria-hidden="true"></span> JSON Guide</a>
-      <a href="HttpApisGuide.html"><span class="icon-svg http accent" aria-hidden="true"></span> HTTP &amp; APIs</a>
-      <a href="WebDevToolsGuide.html"><span class="icon-svg tools accent" aria-hidden="true"></span> Web Dev Tools</a>
-      <a href="RegexGuide.html"><span class="icon-svg regex accent" aria-hidden="true"></span> Regex</a>
-      <a href="SecurityBasicsGuide.html"><span class="icon-svg security accent" aria-hidden="true"></span> Security Basics</a>
-      <a href="https://lnaigal.github.io/NMAMIT-Notes-Hub/"><span class="icon-svg external accent" aria-hidden="true"></span> NMAMIT-Notes-Hub</a>
+    <a href="#guideGrid" data-drawer-category="all">All Guides</a>
+    <a href="#guideGrid" data-drawer-category="languages">Languages</a>
+    <a href="#guideGrid" data-drawer-category="web">Web &amp; APIs</a>
+    <a href="#guideGrid" data-drawer-category="tools">Tools &amp; CLI</a>
+    <a href="#guideGrid" data-drawer-category="docs">Security &amp; Docs</a>
+    <a href="#modules">Learning Modules</a>
+    <a href="https://lnaigal.github.io/NMAMIT-Notes-Hub/"><span class="icon-svg external accent" aria-hidden="true"></span> NMAMIT-Notes-Hub</a>
     <div class="drawer-footer">Laksh Guides</div>
   </nav>
 
   <nav aria-label="Primary">
-    <div style="display:flex;align-items:center;gap:12px;">
-      <button type="button" class="menu-btn" id="menuToggle" aria-label="Open menu" aria-controls="mobileDrawer" aria-expanded="false">☰</button>
-      <a href="index.html" class="nav-logo"><span class="dot"></span> Laksh Guides</a>
-    </div>
-    <div class="nav-links">
-      <a href="GithubGuide.html" title="Git &amp; GitHub" aria-label="Git &amp; GitHub"><span class="icon-svg github" style="width:14px;height:14px;" aria-hidden="true"></span><span class="nav-label">Git &amp; GitHub</span></a>
-      <a href="LinuxGuide.html" title="Linux" aria-label="Linux"><span class="icon-svg linux" style="width:14px;height:14px;" aria-hidden="true"></span><span class="nav-label">Linux</span></a>
-      <a href="VSCodeGuide.html" title="VS Code" aria-label="VS Code"><span class="icon-svg vscode" style="width:14px;height:14px;" aria-hidden="true"></span><span class="nav-label">VS Code</span></a>
-      <a href="HtmlCssGuide.html" title="HTML &amp; CSS" aria-label="HTML &amp; CSS"><span class="icon-svg htmlcss" style="width:14px;height:14px;" aria-hidden="true"></span><span class="nav-label">HTML &amp; CSS</span></a>
-      <a href="JavaScriptGuide.html" title="JavaScript" aria-label="JavaScript"><span class="icon-svg javascript" style="width:14px;height:14px;" aria-hidden="true"></span><span class="nav-label">JavaScript</span></a>
-      <a href="TypeScriptGuide.html" title="TypeScript" aria-label="TypeScript"><span class="icon-svg typescript" style="width:14px;height:14px;" aria-hidden="true"></span><span class="nav-label">TypeScript</span></a>
-      <a href="PythonGuide.html" title="Python" aria-label="Python"><span class="icon-svg python" style="width:14px;height:14px;" aria-hidden="true"></span><span class="nav-label">Python</span></a>
-      <a href="MarkdownGuide.html" title="Markdown" aria-label="Markdown"><span class="icon-svg markdown" style="width:14px;height:14px;" aria-hidden="true"></span><span class="nav-label">Markdown</span></a>
-      <a href="JsonGuide.html" title="JSON" aria-label="JSON"><span class="icon-svg json" style="width:14px;height:14px;" aria-hidden="true"></span><span class="nav-label">JSON</span></a>
-      <a href="HttpApisGuide.html" title="HTTP &amp; APIs" aria-label="HTTP and APIs"><span class="icon-svg http" style="width:14px;height:14px;" aria-hidden="true"></span><span class="nav-label">HTTP &amp; APIs</span></a>
-      <a href="WebDevToolsGuide.html" title="Web Dev Tools" aria-label="Web Dev Tools"><span class="icon-svg tools" style="width:14px;height:14px;" aria-hidden="true"></span><span class="nav-label">Web Dev Tools</span></a>
-      <a href="RegexGuide.html" title="Regex" aria-label="Regex"><span class="icon-svg regex" style="width:14px;height:14px;" aria-hidden="true"></span><span class="nav-label">Regex</span></a>
-      <a href="SecurityBasicsGuide.html" title="Security Basics" aria-label="Security Basics"><span class="icon-svg security" style="width:14px;height:14px;" aria-hidden="true"></span><span class="nav-label">Security</span></a>
-      <a href="https://lnaigal.github.io/NMAMIT-Notes-Hub/" title="NMAMIT Notes Hub" aria-label="NMAMIT Notes Hub"><span class="icon-svg external" style="width:14px;height:14px;" aria-hidden="true"></span><span class="nav-label">Notes Hub</span></a>
-      <button type="button" class="theme-btn-nav" id="themeToggle" title="Toggle theme" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+    <div class="nav-inner">
+      <div class="nav-left">
+        <button type="button" class="menu-btn" id="menuToggle" aria-label="Open menu" aria-controls="mobileDrawer" aria-expanded="false">☰</button>
+        <a href="index.html" class="nav-logo"><span class="nav-mark" aria-hidden="true"></span> Laksh Guides</a>
+      </div>
+      <div class="nav-links">
+        <a href="https://lnaigal.github.io/NMAMIT-Notes-Hub/" class="nav-item nav-ext" title="NMAMIT Notes Hub" aria-label="NMAMIT Notes Hub">Notes Hub <span class="icon-svg external" style="width:13px;height:13px;" aria-hidden="true"></span></a>
+        <button type="button" class="theme-btn-nav" id="themeToggle" title="Toggle theme" aria-label="Toggle theme"><span class="theme-icon" aria-hidden="true"></span></button>
+      </div>
     </div>
   </nav>
 
   <section class="hero">
-    <div class="hero-glow"></div>
-    <div class="hero-dots"></div>
-    <div class="hero-content">
-      <h1 class="hero-title"><span>Laksh Guides</span></h1>
-      <p class="hero-sub">Quick, clear references for coding, tools, and academics — built for practical workflows.</p>
-      <div class="hero-controls">
-        <div class="search-wrap">
-          <span class="search-icon" aria-hidden="true"></span>
-          <input type="search" id="searchInput" placeholder="Search guides..." aria-label="Search guides" aria-describedby="searchHint" >
-          <span class="search-shortcut">/</span>
+    <div class="hero-inner">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-eyebrow"><span class="eyebrow-dot"></span> Quality references for curious developers</div>
+          <h1 class="hero-title">Grow Your Skills<br>&amp; Unlock New<br>Opportunities.</h1>
+          <p class="hero-kicker-copy">Access curated developer guides with copy-ready snippets, cheat sheets, and structured references at your own pace.</p>
+          <div class="hero-actions">
+            <a href="#guideGrid" class="cta-btn">Start Learning <span>↗</span></a>
+            <a href="#modules" class="ghost-btn">Browse Tracks</a>
+          </div>
         </div>
-      </div>
-      <p id="searchHint" class="hero-sr-only">Type to filter guides by name or topic. Press the slash key to focus the search box from anywhere on the page.</p>
-      <div class="hero-stats" role="status" aria-live="polite">
-        <span><span class="num" id="guideCount">13</span> <span id="guideCountLabel">guides</span></span>
-        <span class="sep"></span>
-        <span><span class="num">1</span> external</span>
-        <span class="sep"></span>
-        <span>updated <span class="num">2026</span></span>
+
+        <div class="hero-visual-stack" id="resumeCard">
+          <div class="hero-stack-back" aria-hidden="true"></div>
+          <div class="hero-accent-card">
+            <div class="spotlight-top">
+              <span class="spotlight-label" id="resumeKicker">Recommended Start</span>
+              <span class="spotlight-live">Updated 2026</span>
+            </div>
+            <div class="spotlight-title" id="resumeTitle">Git &amp; GitHub Guide</div>
+            <div class="spotlight-desc" id="resumeDesc">Version control, branching, remotes, pull requests, and collaboration workflows.</div>
+            <div class="spotlight-metrics">
+              <div class="metric-pill"><strong id="guideCount">14</strong> Guides</div>
+              <div class="metric-pill"><strong>4</strong> Tracks</div>
+              <div class="metric-pill"><strong>1-Click</strong> Copy</div>
+            </div>
+            <a href="GithubGuide.html" class="spotlight-link" id="resumeBtn">Open Guide <span>↗</span></a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <div class="tech-strip" aria-label="Featured technologies">
+    <div class="tech-strip-inner">
+      <span><span class="icon-svg github" aria-hidden="true"></span> Git &amp; GitHub</span>
+      <span><span class="icon-svg linux" aria-hidden="true"></span> Linux</span>
+      <span><span class="icon-svg javascript" aria-hidden="true"></span> JavaScript</span>
+      <span><span class="icon-svg typescript" aria-hidden="true"></span> TypeScript</span>
+      <span><span class="icon-svg python" aria-hidden="true"></span> Python</span>
+      <span><span class="icon-svg http" aria-hidden="true"></span> HTTP &amp; APIs</span>
+      <span><span class="icon-svg security" aria-hidden="true"></span> Security</span>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="section-label">Available Guides</div>
+    <div class="catalog-header">
+      <div class="catalog-left">
+        <div class="section-index">[01] Popular &amp; All Guides</div>
+        <h2 class="section-heading-display">Popular<br>Guides</h2>
+      </div>
+      <div class="catalog-controls">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input type="search" id="searchInput" placeholder="Search guides, topics, commands..." aria-label="Search guides" aria-describedby="searchHint" >
+          <span class="search-shortcut">/</span>
+        </div>
+        <p id="searchHint" class="hero-sr-only">Type to filter guides by name or topic. Press the slash key to focus the search box from anywhere on the page.</p>
+        <div class="catalog-bar">
+          <div class="filter-tabs" role="tablist" aria-label="Filter guides by track">
+            <button type="button" class="filter-tab active" data-category="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-tab" data-category="languages" role="tab" aria-selected="false">Languages</button>
+            <button type="button" class="filter-tab" data-category="web" role="tab" aria-selected="false">Web &amp; APIs</button>
+            <button type="button" class="filter-tab" data-category="tools" role="tab" aria-selected="false">Tools &amp; CLI</button>
+            <button type="button" class="filter-tab" data-category="docs" role="tab" aria-selected="false">Security &amp; Docs</button>
+          </div>
+          <span class="match-status" id="guideCountLabel">14 guides</span>
+        </div>
+      </div>
+    </div>
+
     <div class="guide-grid" id="guideGrid">
-      <a href="GithubGuide.html" class="guide-card" data-id="github" data-title="Git &amp; GitHub Guide" data-keywords="git github version control branch merge rebase pull request commit remote ssh stash tag repository">
-        <div class="card-icon-wrap"><span class="icon-svg github accent" style="width:22px;height:22px;"></span></div>
+      <a href="GithubGuide.html" class="guide-card" data-id="github" data-category="tools" data-title="Git &amp; GitHub Guide" data-keywords="git github version control branch merge rebase pull request commit remote ssh stash tag repository">
+        <div class="card-icon-wrap tone-git"><span class="icon-svg github accent" style="width:22px;height:22px;"></span></div>
         <div class="card-body">
           <div class="card-title">Git &amp; GitHub Guide</div>
           <div class="card-desc">Version control, branching, remotes, pull requests, and collaboration workflows.</div>
-          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Guide</span></div>
+          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Tools &amp; CLI</span></div>
         </div>
         <div class="card-arrow">→</div>
       </a>
-      <a href="LinuxGuide.html" class="guide-card" data-id="linux" data-title="Linux Guide" data-keywords="linux terminal shell bash command line filesystem permissions chmod process systemctl networking ssh cron user service">
-        <div class="card-icon-wrap"><span class="icon-svg linux accent" style="width:22px;height:22px;"></span></div>
+      <a href="LinuxGuide.html" class="guide-card" data-id="linux" data-category="tools" data-title="Linux Guide" data-keywords="linux terminal shell bash command line filesystem permissions chmod process systemctl networking ssh cron user service">
+        <div class="card-icon-wrap tone-linux"><span class="icon-svg linux accent" style="width:22px;height:22px;"></span></div>
         <div class="card-body">
           <div class="card-title">Linux Guide</div>
           <div class="card-desc">Filesystem, permissions, processes, networking, shell scripting, and system administration.</div>
-          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Guide</span></div>
+          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Tools &amp; CLI</span></div>
         </div>
         <div class="card-arrow">→</div>
       </a>
-      <a href="HtmlCssGuide.html" class="guide-card" data-id="htmlcss" data-title="HTML &amp; CSS Guide" data-keywords="html css markup semantic forms selectors specificity box model flexbox grid responsive animation theming variables accessibility seo">
-        <div class="card-icon-wrap"><span class="icon-svg htmlcss accent" style="width:22px;height:22px;"></span></div>
+      <a href="HtmlCssGuide.html" class="guide-card" data-id="htmlcss" data-category="web" data-title="HTML &amp; CSS Guide" data-keywords="html css markup semantic forms selectors specificity box model flexbox grid responsive animation theming variables accessibility seo">
+        <div class="card-icon-wrap tone-html"><span class="icon-svg htmlcss accent" style="width:22px;height:22px;"></span></div>
         <div class="card-body">
           <div class="card-title">HTML &amp; CSS Guide</div>
           <div class="card-desc">Semantic markup, forms, selectors, box model, flexbox, grid, responsive design, animations, and theming.</div>
-          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Guide</span></div>
+          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Web &amp; APIs</span></div>
         </div>
         <div class="card-arrow">→</div>
       </a>
-      <a href="JavaScriptGuide.html" class="guide-card" data-id="javascript" data-title="JavaScript Guide" data-keywords="javascript js variables functions arrays objects dom events async await fetch promises modules errors debugging storage apis closures">
-        <div class="card-icon-wrap"><span class="icon-svg javascript accent" style="width:22px;height:22px;"></span></div>
+      <a href="JavaScriptGuide.html" class="guide-card" data-id="javascript" data-category="languages" data-title="JavaScript Guide" data-keywords="javascript js variables functions arrays objects dom events async await fetch promises modules errors debugging storage apis closures">
+        <div class="card-icon-wrap tone-js"><span class="icon-svg javascript accent" style="width:22px;height:22px;"></span></div>
         <div class="card-body">
           <div class="card-title">JavaScript Guide</div>
           <div class="card-desc">Variables, functions, arrays, objects, DOM, events, async/await, fetch, modules, and browser APIs.</div>
-          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Guide</span></div>
+          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Languages</span></div>
         </div>
         <div class="card-arrow">→</div>
       </a>
-      <a href="TypeScriptGuide.html" class="guide-card" data-id="typescript" data-title="TypeScript Guide" data-keywords="typescript ts types type annotations inference union narrowing interface type alias generics utility types keyof typeof enum tuple tsconfig tsc javascript typed">
-        <div class="card-icon-wrap"><span class="icon-svg typescript accent" style="width:22px;height:22px;"></span></div>
+      <a href="TypeScriptGuide.html" class="guide-card" data-id="typescript" data-category="languages" data-title="TypeScript Guide" data-keywords="typescript ts types type annotations inference union narrowing interface type alias generics utility types keyof typeof enum tuple tsconfig tsc javascript typed">
+        <div class="card-icon-wrap tone-ts"><span class="icon-svg typescript accent" style="width:22px;height:22px;"></span></div>
         <div class="card-body">
           <div class="card-title">TypeScript Guide</div>
           <div class="card-desc">Types, inference, unions, narrowing, interfaces, generics, utility types, and tsconfig — JavaScript with safety.</div>
-          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Guide</span></div>
+          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Languages</span></div>
         </div>
         <div class="card-arrow">→</div>
       </a>
-      <a href="PythonGuide.html" class="guide-card" data-id="python" data-title="Python Guide" data-keywords="python py syntax variables data types strings lists dicts tuples sets functions loops conditionals comprehensions modules packages pip venv virtualenv files exceptions classes scripting basics">
-        <div class="card-icon-wrap"><span class="icon-svg python accent" style="width:22px;height:22px;"></span></div>
+      <a href="PythonGuide.html" class="guide-card" data-id="python" data-category="languages" data-title="Python Guide" data-keywords="python py syntax variables data types strings lists dicts tuples sets functions loops conditionals comprehensions modules packages pip venv virtualenv files exceptions classes scripting basics">
+        <div class="card-icon-wrap tone-py"><span class="icon-svg python accent" style="width:22px;height:22px;"></span></div>
         <div class="card-body">
           <div class="card-title">Python Guide</div>
           <div class="card-desc">Syntax, data types, strings, lists, dicts, functions, loops, comprehensions, modules, pip/venv, files, and errors — practical Python basics.</div>
-          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Guide</span></div>
+          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Languages</span></div>
         </div>
         <div class="card-arrow">→</div>
       </a>
-      <a href="VSCodeGuide.html" class="guide-card" data-id="vscode" data-title="VS Code Guide" data-keywords="vscode vs code editor shortcut keybinding extension debugging terminal git multicursor emmet snippet remote dev settings palette">
-        <div class="card-icon-wrap"><span class="icon-svg vscode accent" style="width:22px;height:22px;"></span></div>
+      <a href="VSCodeGuide.html" class="guide-card" data-id="vscode" data-category="tools" data-title="VS Code Guide" data-keywords="vscode vs code editor shortcut keybinding extension debugging terminal git multicursor emmet snippet remote dev settings palette">
+        <div class="card-icon-wrap tone-vscode"><span class="icon-svg vscode accent" style="width:22px;height:22px;"></span></div>
         <div class="card-body">
           <div class="card-title">VS Code Guide</div>
           <div class="card-desc">Shortcuts, extensions, debugging, Git integration, multi-cursor, Emmet, and remote development.</div>
-          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Guide</span></div>
+          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Tools &amp; CLI</span></div>
         </div>
         <div class="card-arrow">→</div>
       </a>
-      <a href="MarkdownGuide.html" class="guide-card" data-id="markdown" data-title="Markdown Guide" data-keywords="markdown md syntax headings emphasis lists links images code blocks tables blockquotes gfm github flavored front matter readme documentation badges">
-        <div class="card-icon-wrap"><span class="icon-svg markdown accent" style="width:22px;height:22px;"></span></div>
+      <a href="MarkdownGuide.html" class="guide-card" data-id="markdown" data-category="docs" data-title="Markdown Guide" data-keywords="markdown md syntax headings emphasis lists links images code blocks tables blockquotes gfm github flavored front matter readme documentation badges">
+        <div class="card-icon-wrap tone-md"><span class="icon-svg markdown accent" style="width:22px;height:22px;"></span></div>
         <div class="card-body">
           <div class="card-title">Markdown Guide</div>
           <div class="card-desc">Headings, emphasis, lists, links, images, code blocks, tables, GitHub Flavored Markdown, front matter, and README recipes.</div>
-          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Guide</span></div>
+          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Docs</span></div>
         </div>
         <div class="card-arrow">→</div>
       </a>
-      <a href="JsonGuide.html" class="guide-card" data-id="json" data-title="JSON Guide" data-keywords="json javascript object notation syntax data types objects arrays parse stringify content-type api fetch validation schema jsonl json5 jsonc yaml toml pitfalls">
-        <div class="card-icon-wrap"><span class="icon-svg json accent" style="width:22px;height:22px;"></span></div>
+      <a href="JsonGuide.html" class="guide-card" data-id="json" data-category="web" data-title="JSON Guide" data-keywords="json javascript object notation syntax data types objects arrays parse stringify content-type api fetch validation schema jsonl json5 jsonc yaml toml pitfalls">
+        <div class="card-icon-wrap tone-json"><span class="icon-svg json accent" style="width:22px;height:22px;"></span></div>
         <div class="card-body">
           <div class="card-title">JSON Guide</div>
           <div class="card-desc">Syntax, data types, objects and arrays, parse and stringify, APIs, validation and schema, JSONL variants, and common pitfalls.</div>
-          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Guide</span></div>
+          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Web &amp; APIs</span></div>
         </div>
         <div class="card-arrow">→</div>
       </a>
-      <a href="HttpApisGuide.html" class="guide-card" data-id="http" data-title="HTTP &amp; APIs Guide" data-keywords="http https api rest request response status code method get post put patch delete headers content-type json url query params cors authentication bearer token api key oauth fetch curl devtools network caching rate limit errors">
-        <div class="card-icon-wrap"><span class="icon-svg http accent" style="width:22px;height:22px;"></span></div>
+      <a href="HttpApisGuide.html" class="guide-card" data-id="http" data-category="web" data-title="HTTP &amp; APIs Guide" data-keywords="http https api rest request response status code method get post put patch delete headers content-type json url query params cors authentication bearer token api key oauth fetch curl devtools network caching rate limit errors">
+        <div class="card-icon-wrap tone-http"><span class="icon-svg http accent" style="width:22px;height:22px;"></span></div>
         <div class="card-body">
           <div class="card-title">HTTP &amp; APIs Guide</div>
           <div class="card-desc">Requests and responses, methods, status codes, headers, REST design, JSON bodies, auth, CORS, caching, and debugging with curl/fetch.</div>
-          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Guide</span></div>
+          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Web &amp; APIs</span></div>
         </div>
         <div class="card-arrow">→</div>
       </a>
-      <a href="WebDevToolsGuide.html" class="guide-card" data-id="webdevtools" data-title="Web Dev Tools Guide" data-keywords="web dev tools node nodejs npm package.json semver vite bundler webpack rollup esbuild typescript babel eslint prettier linter formatter devtools debugging console network sources env environment variables dotenv testing vitest playwright jest deploy build vercel netlify github pages">
-        <div class="card-icon-wrap"><span class="icon-svg tools accent" style="width:22px;height:22px;"></span></div>
+      <a href="WebDevToolsGuide.html" class="guide-card" data-id="webdevtools" data-category="tools" data-title="Web Dev Tools Guide" data-keywords="web dev tools node nodejs npm package.json semver vite bundler webpack rollup esbuild typescript babel eslint prettier linter formatter devtools debugging console network sources env environment variables dotenv testing vitest playwright jest deploy build vercel netlify github pages">
+        <div class="card-icon-wrap tone-tools"><span class="icon-svg tools accent" style="width:22px;height:22px;"></span></div>
         <div class="card-body">
           <div class="card-title">Web Dev Tools Guide</div>
           <div class="card-desc">Node.js, npm, package.json, Vite, bundlers, TypeScript, ESLint, Prettier, browser DevTools, debugging, env vars, testing, and deployment.</div>
-          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Guide</span></div>
+          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Tools &amp; CLI</span></div>
         </div>
         <div class="card-arrow">→</div>
       </a>
-      <a href="RegexGuide.html" class="guide-card" data-id="regex" data-title="Regex Guide" data-keywords="regex regular expression pattern match search replace groups capture lookahead lookbehind anchors quantifiers character class flags javascript python grep validation text parsing">
-        <div class="card-icon-wrap"><span class="icon-svg regex accent" style="width:22px;height:22px;"></span></div>
+      <a href="RegexGuide.html" class="guide-card" data-id="regex" data-category="languages" data-title="Regex Guide" data-keywords="regex regular expression pattern match search replace groups capture lookahead lookbehind anchors quantifiers character class flags javascript python grep validation text parsing">
+        <div class="card-icon-wrap tone-regex"><span class="icon-svg regex accent" style="width:22px;height:22px;"></span></div>
         <div class="card-body">
           <div class="card-title">Regex Guide</div>
           <div class="card-desc">Regular expression patterns: anchors, character classes, quantifiers, groups, lookarounds, flags, and practical recipes in JS/Python.</div>
-          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Guide</span></div>
+          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Languages</span></div>
         </div>
         <div class="card-arrow">→</div>
       </a>
-      <a href="SecurityBasicsGuide.html" class="guide-card" data-id="security" data-title="Security Basics Guide" data-keywords="security basics appsec infosec threat model cia triad password hashing argon2 bcrypt authentication mfa authorization rbac idor secrets env https tls cookies owasp xss csrf sql injection ssrf validation sanitization supply chain npm audit headers csp rate limit incident response">
-        <div class="card-icon-wrap"><span class="icon-svg security accent" style="width:22px;height:22px;"></span></div>
+      <a href="SecurityBasicsGuide.html" class="guide-card" data-id="security" data-category="docs" data-title="Security Basics Guide" data-keywords="security basics appsec infosec threat model cia triad password hashing argon2 bcrypt authentication mfa authorization rbac idor secrets env https tls cookies owasp xss csrf sql injection ssrf validation sanitization supply chain npm audit headers csp rate limit incident response">
+        <div class="card-icon-wrap tone-security"><span class="icon-svg security accent" style="width:22px;height:22px;"></span></div>
         <div class="card-body">
           <div class="card-title">Security Basics Guide</div>
           <div class="card-desc">Threat modeling, password hashing, authorization, secrets, HTTPS, the OWASP Top 10, validation, supply chain, headers, and incident response.</div>
-          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Guide</span></div>
+          <div class="card-footer"><span class="visited-dot" style="display:none;"></span><span class="card-badge">Security</span></div>
         </div>
         <div class="card-arrow">→</div>
       </a>
-      <a href="https://lnaigal.github.io/NMAMIT-Notes-Hub/" class="guide-card" data-id="notes-hub" data-title="NMAMIT Notes Hub" data-keywords="notes academics nmamit students curriculum resources external hub">
+      <a href="https://lnaigal.github.io/NMAMIT-Notes-Hub/" class="guide-card" data-id="notes-hub" data-category="docs" data-title="NMAMIT Notes Hub" data-keywords="notes academics nmamit students curriculum resources external hub">
         <div class="card-icon-wrap"><img src="assets/nnhicon.jpg" alt="NNHub" ></div>
         <div class="card-body">
           <div class="card-title">NMAMIT-Notes-Hub</div>
@@ -245,10 +273,112 @@
 
   <button type="button" class="back-top" id="backTop" title="Back to top">↑</button>
 
-  <div class="footer">
-    <i>Made with ❤ by Laksh.</i>
-  </div>
+  <section class="editorial-section" id="modules">
+    <div class="editorial-grid">
+      <div class="editorial-left">
+        <div class="section-index">[02] Learning Modules</div>
+        <h2 class="section-heading-lg">MASTER NEW SKILLS WITH STRUCTURE</h2>
+        <p class="section-copy">Choose a track below to jump straight into focused, hands-on developer guides.</p>
+      </div>
+      <div class="editorial-right">
+        <div class="module-list">
+          <details class="module-item" open>
+            <summary>
+              <div>
+                <div class="module-title">Languages &amp; Patterns</div>
+                <div class="module-sub">JavaScript, TypeScript, Python, and Regular Expressions.</div>
+              </div>
+              <span class="module-arrow" aria-hidden="true">↓</span>
+            </summary>
+            <div class="module-links">
+              <a href="JavaScriptGuide.html">JavaScript Guide ↗</a>
+              <a href="TypeScriptGuide.html">TypeScript Guide ↗</a>
+              <a href="PythonGuide.html">Python Guide ↗</a>
+              <a href="RegexGuide.html">Regex Guide ↗</a>
+            </div>
+          </details>
+          <details class="module-item">
+            <summary>
+              <div>
+                <div class="module-title">Web &amp; APIs: Build &amp; Connect</div>
+                <div class="module-sub">HTML &amp; CSS, JSON data, and HTTP/REST APIs.</div>
+              </div>
+              <span class="module-arrow" aria-hidden="true">↓</span>
+            </summary>
+            <div class="module-links">
+              <a href="HtmlCssGuide.html">HTML &amp; CSS Guide ↗</a>
+              <a href="JsonGuide.html">JSON Guide ↗</a>
+              <a href="HttpApisGuide.html">HTTP &amp; APIs Guide ↗</a>
+            </div>
+          </details>
+          <details class="module-item">
+            <summary>
+              <div>
+                <div class="module-title">Tools &amp; Command Line</div>
+                <div class="module-sub">Git &amp; GitHub, Linux shell, VS Code, and Web Dev Tools.</div>
+              </div>
+              <span class="module-arrow" aria-hidden="true">↓</span>
+            </summary>
+            <div class="module-links">
+              <a href="GithubGuide.html">Git &amp; GitHub Guide ↗</a>
+              <a href="LinuxGuide.html">Linux Guide ↗</a>
+              <a href="VSCodeGuide.html">VS Code Guide ↗</a>
+              <a href="WebDevToolsGuide.html">Web Dev Tools Guide ↗</a>
+            </div>
+          </details>
+          <details class="module-item">
+            <summary>
+              <div>
+                <div class="module-title">Security &amp; Documentation</div>
+                <div class="module-sub">AppSec fundamentals, Markdown recipes, and academic notes.</div>
+              </div>
+              <span class="module-arrow" aria-hidden="true">↓</span>
+            </summary>
+            <div class="module-links">
+              <a href="SecurityBasicsGuide.html">Security Basics Guide ↗</a>
+              <a href="MarkdownGuide.html">Markdown Guide ↗</a>
+              <a href="https://lnaigal.github.io/NMAMIT-Notes-Hub/">NMAMIT Notes Hub ↗</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <script src="assets/home.js" defer></script>
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-cta">
+        <h2 class="footer-cta-title">Ready to Learn<br>Something New?</h2>
+        <a href="#guideGrid" class="cta-btn">Browse Guides <span>↗</span></a>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <div class="footer-col-title">Languages</div>
+          <a href="JavaScriptGuide.html">JavaScript</a>
+          <a href="TypeScriptGuide.html">TypeScript</a>
+          <a href="PythonGuide.html">Python</a>
+          <a href="RegexGuide.html">Regex</a>
+        </div>
+        <div>
+          <div class="footer-col-title">Web &amp; Tools</div>
+          <a href="HtmlCssGuide.html">HTML &amp; CSS</a>
+          <a href="HttpApisGuide.html">HTTP &amp; APIs</a>
+          <a href="GithubGuide.html">Git &amp; GitHub</a>
+          <a href="LinuxGuide.html">Linux</a>
+        </div>
+        <div>
+          <div class="footer-col-title">Resources</div>
+          <a href="VSCodeGuide.html">VS Code</a>
+          <a href="SecurityBasicsGuide.html">Security Basics</a>
+          <a href="MarkdownGuide.html">Markdown</a>
+          <a href="https://lnaigal.github.io/NMAMIT-Notes-Hub/">Notes Hub</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">Laksh Guides</div>
+    <div class="footer-bottom">Made with ❤ by Laksh.</div>
+  </footer>
+
+  <script src="assets/home.js?v=2" defer></script>
 </body>
 </html>
